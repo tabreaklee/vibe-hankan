@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600">
+  <!-- 임시 hero 배경 (시안: 똑똑한 살림 수첩) - 글자 없음 -->
+  <rect width="1600" height="600" fill="#f4f3e6"/>
+  <!-- 부드러운 색 면 -->
+  <circle cx="1380" cy="90" r="260" fill="#e7e8d1"/>
+  <circle cx="980" cy="560" r="200" fill="#d8e6dc"/>
+  <rect x="1180" y="300" width="520" height="360" rx="40" fill="#efeadc"/>
+  <!-- 선반 -->
+  <rect x="900" y="250" width="520" height="14" rx="7" fill="#cfc6b4"/>
+  <rect x="900" y="430" width="520" height="14" rx="7" fill="#cfc6b4"/>
+  <!-- 윗칸 물건(단순 도형) -->
+  <rect x="940" y="160" width="110" height="90" rx="14" fill="#9fc2ad"/>
+  <rect x="1075" y="120" width="70" height="130" rx="30" fill="#e3aa9f"/>
+  <circle cx="1210" cy="205" r="45" fill="#d9dbb8"/>
+  <rect x="1280" y="175" width="100" height="75" rx="12" fill="#d8e6dc"/>
+  <!-- 아랫칸 물건 -->
+  <rect x="950" y="345" width="80" height="85" rx="10" fill="#d9dbb8"/>
+  <rect x="1055" y="365" width="140" height="65" rx="16" fill="#9fc2ad"/>
+  <circle cx="1255" cy="395" r="35" fill="#e3aa9f"/>
+  <rect x="1310" y="330" width="60" height="100" rx="8" fill="#cfc6b4"/>
+  <!-- 작은 점 장식 -->
+  <circle cx="760" cy="110" r="10" fill="#9fc2ad"/>
+  <circle cx="820" cy="500" r="8" fill="#e3aa9f"/>
+  <circle cx="1500" cy="520" r="12" fill="#3e7c59"/>
+  <circle cx="1530" cy="250" r="7" fill="#b85042"/>
+</svg>

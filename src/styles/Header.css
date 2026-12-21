@@ -1,0 +1,175 @@
+/* GNB - 분위기: 가볍다 / 깔끔하다 / 알뜰하다 (색·글꼴은 theme.css 변수 사용) */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.header a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.header ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.header button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.header__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* 1줄: 유틸 메뉴 (오른쪽 끝, 작은 글씨) */
+.header__util-list {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+  height: 28px;
+}
+
+.header .header__util-btn {
+  font-size: 12px;
+  color: var(--color-text-sub);
+}
+
+.header .header__util-btn:hover {
+  color: var(--color-text);
+}
+
+/* 2줄: 메인 줄 */
+.header__main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  font-family: var(--font-title);
+  font-size: 26px;
+  color: var(--color-primary);
+}
+
+/* 휴대폰: 카테고리는 로고·아이콘 아래로 내려가 옆으로 밀어서 본다 */
+.header__cats {
+  order: 3;
+  width: 100%;
+}
+
+.header__cat-list {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+
+.header__cat-list::-webkit-scrollbar {
+  display: none;
+}
+
+.header .header__cat {
+  display: block;
+  padding: 8px 0 10px;
+  font-size: 15px;
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+}
+
+.header .header__cat:hover {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+}
+
+.header .header__cat--deal {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.header .header__cat--deal:hover {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
+
+/* 아이콘 */
+.header__icons {
+  display: flex;
+  gap: 2px;
+}
+
+.header .header__icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.header .header__icon:hover {
+  background: var(--color-bg);
+}
+
+.header__badge {
+  position: absolute;
+  top: 3px;
+  right: 1px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--color-accent);
+  color: var(--color-white);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+}
+
+/* 넓은 화면: 로고 / 가운데 카테고리 / 아이콘 한 줄 */
+@media (min-width: 1024px) {
+  .header__main {
+    flex-wrap: nowrap;
+    height: 68px;
+  }
+
+  .header__logo {
+    height: auto;
+    font-size: 30px;
+  }
+
+  .header__cats {
+    order: 0;
+    width: auto;
+    flex: 1;
+  }
+
+  .header__cat-list {
+    justify-content: center;
+    gap: 28px;
+    overflow: visible;
+  }
+
+  .header .header__cat {
+    padding: 22px 0 20px;
+  }
+}

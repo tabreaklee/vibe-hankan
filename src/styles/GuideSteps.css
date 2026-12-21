@@ -1,0 +1,90 @@
+/* 이용 안내 - 색·글꼴·간격은 theme.css 변수만 쓴다. */
+.guide {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-4) var(--space-8);
+}
+
+.guide__title {
+  margin: 0 0 var(--space-5);
+  font-family: var(--font-title);
+  font-size: var(--font-size-xl);
+  font-weight: 400;
+  color: var(--color-text);
+}
+
+/* 좁은 화면: 세로로 */
+.guide__steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide__step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+}
+
+.guide__num {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-7);
+  height: var(--space-7);
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-family: var(--font-title);
+  font-size: var(--font-size-lg);
+}
+
+.guide__step-title {
+  margin: var(--space-1) 0 var(--space-2);
+  font-family: var(--font-title);
+  font-size: var(--font-size-lg);
+  font-weight: 400;
+  color: var(--color-text);
+}
+
+.guide__step-desc {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+  color: var(--color-text-sub);
+}
+
+/* 넓은 화면: 가로로 3칸 */
+@media (min-width: 768px) {
+  .guide {
+    padding: var(--space-9) var(--space-5) var(--space-10);
+  }
+
+  .guide__title {
+    margin-bottom: var(--space-6);
+    font-size: var(--font-size-2xl);
+  }
+
+  .guide__steps {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-5);
+  }
+
+  .guide__step {
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .guide__step-desc {
+    font-size: var(--font-size-md);
+  }
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <!-- 임시 상품 그림 (가상) -->
+  <rect width="400" height="400" fill="#e3f3ec"/>
+  <g fill="none" stroke="#3f9a77" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M200 120c30 40 48 68 48 92a48 48 0 0 1-96 0c0-24 18-52 48-92z"/></g>
+  <text x="200" y="335" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="28" font-weight="700" fill="#555">극세사 수건</text>
+</svg>

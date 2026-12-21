@@ -1,0 +1,44 @@
+/* 상품 card - 분위기: 가볍다 / 깔끔하다 / 알뜰하다 (색·글꼴은 theme.css 변수 사용) */
+.product-card__thumb {
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--color-line);
+  background: var(--color-white);
+}
+
+.product-card__thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  transition: transform 0.2s;
+}
+
+.product-card:hover .product-card__thumb img {
+  transform: scale(1.03);
+}
+
+.product-card__name {
+  margin: 12px 0 4px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.product-card__price {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+@media (min-width: 768px) {
+  .product-card__name {
+    font-size: 16px;
+  }
+
+  .product-card__price {
+    font-size: 18px;
+  }
+}

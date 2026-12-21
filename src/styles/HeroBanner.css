@@ -1,0 +1,70 @@
+/* hero banner - 분위기: 가볍다 / 깔끔하다 / 알뜰하다 (색·글꼴은 theme.css 변수 사용) */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-hero-bg); /* 배경 그림이 뜨기 전 자리 */
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% center;
+}
+
+.hero__inner {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 16px 56px;
+}
+
+.hero__title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 34px;
+  font-weight: 400; /* Gowun Dodum 은 굵기가 하나뿐이라 400 으로 둔다 */
+  line-height: 1.25;
+  color: var(--color-text);
+}
+
+.hero__desc {
+  max-width: 420px;
+  margin: 12px 0 24px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-text-sub);
+}
+
+.hero__btn {
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-white);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hero__btn:hover {
+  background: var(--color-primary-dark);
+}
+
+@media (min-width: 768px) {
+  .hero__inner {
+    padding: 96px 24px 104px;
+  }
+
+  .hero__title {
+    font-size: 52px;
+  }
+
+  .hero__desc {
+    max-width: none;
+    font-size: 17px;
+  }
+}

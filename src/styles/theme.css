@@ -1,0 +1,46 @@
+/* 색·글꼴 시안: 똑똑한 살림 수첩 (docs/brief.md '색과 글꼴' 참고)
+   사이트의 색과 글꼴은 모두 이 파일의 변수로만 쓴다. */
+:root {
+  /* 색 - 시안 5개 */
+  --color-primary: #b85042; /* 주 색: 버튼, 로고, 선택된 메뉴 */
+  --color-sub: #e7e8d1; /* 보조 색: 배너 면, 태그 */
+  --color-bg: #fffdf9; /* 배경: 페이지 바탕 */
+  --color-text: #2c2623; /* 글자: 본문, 상품명, 가격 */
+  --color-accent: #3e7c59; /* 강조: 1,000원 코너, 숫자 배지 */
+
+  /* 색 - 시안에 맞춰 만든 보조 값 */
+  --color-primary-dark: #9a3f33; /* 주 색 버튼에 마우스를 올렸을 때 */
+  --color-text-sub: #5e5550; /* 흐린 글자: 유틸 메뉴, 설명 */
+  --color-line: #e6e3d8; /* 얇은 선 */
+  --color-hero-bg: #f4f3e6; /* hero 배경 그림과 같은 연한 보조 색 */
+  --color-white: #fff;
+
+  /* 글꼴 (Google Fonts) */
+  --font-title: 'Gowun Dodum', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-body: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+
+  /* 글자 크기 */
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 20px;
+  --font-size-xl: 26px;
+  --font-size-2xl: 32px;
+
+  /* 간격 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 56px;
+  --space-9: 64px;
+  --space-10: 80px;
+
+  /* 모서리·너비 */
+  --radius-md: 12px;
+  --radius-full: 999px;
+  --container-width: 1200px;
+}
