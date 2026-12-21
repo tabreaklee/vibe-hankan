@@ -1,3 +1,4 @@
 // 화면 안에서 이동할 위치 이름(id)
-// 상품 목록 영역을 만들 때 이 id 를 붙인다. 예: <section id={PRODUCT_LIST_ID}>
-export const PRODUCT_LIST_ID = 'product-list'
+// hero banner 의 '상품 보러 가기' 버튼은 베스트 영역으로 이동한다.
+export const BEST_ID = 'best'
+export const NEW_ID = 'new'

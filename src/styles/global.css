@@ -8,4 +8,31 @@ body {
   font-family: var(--font-body);
   color: var(--color-text);
   background: var(--color-bg);
+  /* 한글이 낱말 가운데서 줄바꿈되지 않게 (너무 긴 낱말은 끊어서 넘치지 않게) */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* 메인 화면 섹션 공통 틀: 모든 섹션 사이 간격을 --section-gap 하나로 맞춘다.
+   (섹션은 위쪽만 비우고, 마지막 섹션 아래는 .home 이 비운다.) */
+.section {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: var(--section-gap) var(--page-padding) 0;
+  scroll-margin-top: var(--scroll-offset);
+}
+
+.section__title {
+  margin: 0 0 var(--space-5);
+  font-family: var(--font-title);
+  font-size: var(--font-size-xl);
+  font-weight: 400; /* Gowun Dodum 은 굵기가 하나뿐 */
+  color: var(--color-text);
+}
+
+@media (min-width: 768px) {
+  .section__title {
+    margin-bottom: var(--space-6);
+    font-size: var(--font-size-2xl);
+  }
 }

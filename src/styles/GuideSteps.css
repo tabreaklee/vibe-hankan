@@ -1,17 +1,5 @@
-/* 이용 안내 - 색·글꼴·간격은 theme.css 변수만 쓴다. */
-.guide {
-  max-width: var(--container-width);
-  margin: 0 auto;
-  padding: var(--space-7) var(--space-4) var(--space-8);
-}
-
-.guide__title {
-  margin: 0 0 var(--space-5);
-  font-family: var(--font-title);
-  font-size: var(--font-size-xl);
-  font-weight: 400;
-  color: var(--color-text);
-}
+/* 이용 안내 - 색·글꼴·간격은 theme.css 변수만 쓴다.
+   섹션 틀과 제목은 global.css 의 .section, .section__title 을 쓴다. */
 
 /* 좁은 화면: 세로로 */
 .guide__steps {
@@ -64,15 +52,6 @@
 
 /* 넓은 화면: 가로로 3칸 */
 @media (min-width: 768px) {
-  .guide {
-    padding: var(--space-9) var(--space-5) var(--space-10);
-  }
-
-  .guide__title {
-    margin-bottom: var(--space-6);
-    font-size: var(--font-size-2xl);
-  }
-
   .guide__steps {
     grid-template-columns: repeat(3, 1fr);
     gap: var(--space-5);

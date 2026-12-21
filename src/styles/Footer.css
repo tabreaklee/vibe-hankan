@@ -7,7 +7,7 @@
 .footer__inner {
   max-width: var(--container-width);
   margin: 0 auto;
-  padding: var(--space-7) var(--space-4) var(--space-5);
+  padding: var(--space-7) var(--page-padding) var(--space-5);
 }
 
 /* 좁은 화면: 세로로 */
@@ -80,7 +80,7 @@
 /* 넓은 화면: 가로 3단 */
 @media (min-width: 768px) {
   .footer__inner {
-    padding: var(--space-8) var(--space-5) var(--space-5);
+    padding: var(--space-8) var(--page-padding) var(--space-5);
   }
 
   .footer__cols {

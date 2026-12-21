@@ -1,0 +1,49 @@
+/* 카테고리 바로가기 - 색·글꼴·간격은 theme.css 변수만 쓴다. */
+.category__list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.category__btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.category__btn img {
+  display: block;
+  width: 100%;
+  max-width: var(--space-10);
+  height: auto;
+}
+
+.category__name {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+}
+
+@media (min-width: 768px) {
+  .category__list {
+    gap: var(--space-5);
+  }
+
+  .category__btn img {
+    max-width: calc(var(--space-10) + var(--space-5));
+  }
+
+  .category__name {
+    font-size: var(--font-size-md);
+  }
+}

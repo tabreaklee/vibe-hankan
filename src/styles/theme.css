@@ -14,18 +14,23 @@
   --color-line: #e6e3d8; /* 얇은 선 */
   --color-hero-bg: #f4f3e6; /* hero 배경 그림과 같은 연한 보조 색 */
   --color-white: #fff;
+  --color-overlay: rgba(44, 38, 35, 0.4); /* 휴대폰 메뉴 뒤 어두운 막 (글자 색 #2c2623 기반) */
+  --shadow-soft: 0 2px 8px rgba(44, 38, 35, 0.08); /* 스크롤 시 header 아래 옅은 그림자 */
+  --shadow-drawer: -4px 0 16px rgba(44, 38, 35, 0.12); /* 휴대폰 메뉴 왼쪽 그림자 */
 
   /* 글꼴 (Google Fonts) */
   --font-title: 'Gowun Dodum', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --font-body: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
 
   /* 글자 크기 */
+  --font-size-2xs: 10px;
   --font-size-xs: 12px;
   --font-size-sm: 14px;
   --font-size-md: 16px;
   --font-size-lg: 20px;
   --font-size-xl: 26px;
   --font-size-2xl: 32px;
+  --font-size-display: 52px; /* 넓은 화면 hero 큰 제목 */
 
   /* 간격 */
   --space-1: 4px;
@@ -43,4 +48,22 @@
   --radius-md: 12px;
   --radius-full: 999px;
   --container-width: 1200px;
+  --drawer-width: 280px; /* 휴대폰 메뉴 너비 */
+  --text-width: 420px; /* 좁은 화면 hero 설명 글 너비 */
+
+  /* 영역(섹션) 사이 간격 - 모든 섹션이 같은 값을 쓴다 */
+  --section-gap: var(--space-8);
+  --page-padding: var(--space-4); /* 화면 좌우 여백 */
+
+  --duration: 0.25s; /* 메뉴가 열리고 닫히는 시간 */
+
+  /* 위에 붙는 header 에 제목이 가려지지 않게 비워 둘 높이 */
+  --scroll-offset: calc(var(--space-10) + var(--space-6));
+}
+
+@media (min-width: 768px) {
+  :root {
+    --section-gap: var(--space-10);
+    --page-padding: var(--space-5);
+  }
 }

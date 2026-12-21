@@ -3,8 +3,8 @@ import '../styles/GuideSteps.css'
 
 function GuideSteps() {
   return (
-    <section className="guide" aria-labelledby="guide-title">
-      <h2 id="guide-title" className="guide__title">
+    <section className="section" aria-labelledby="guide-title">
+      <h2 id="guide-title" className="section__title">
         이용 안내
       </h2>
       <ol className="guide__steps">

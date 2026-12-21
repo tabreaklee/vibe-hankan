@@ -1,0 +1,127 @@
+/* 휴대폰 메뉴(drawer) - 색·글꼴·간격은 theme.css 변수만 쓴다. */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  visibility: hidden; /* 닫혀 있을 때는 눌리지도, 초점이 가지도 않게 */
+  transition: visibility 0s linear var(--duration);
+}
+
+.mobile-menu.is-open {
+  visibility: visible;
+  transition: visibility 0s;
+}
+
+/* 메뉴 밖 어두운 막 */
+.mobile-menu__overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--color-overlay);
+  opacity: 0;
+  transition: opacity var(--duration);
+}
+
+.mobile-menu.is-open .mobile-menu__overlay {
+  opacity: 1;
+}
+
+/* 오른쪽에서 밀려 나오는 메뉴 */
+.mobile-menu__drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  width: var(--drawer-width);
+  max-width: 85%;
+  padding: 0 var(--space-5) var(--space-5);
+  overflow-y: auto;
+  background: var(--color-white);
+  box-shadow: var(--shadow-drawer);
+  transform: translateX(100%);
+  transition: transform var(--duration);
+}
+
+.mobile-menu.is-open .mobile-menu__drawer {
+  transform: translateX(0);
+}
+
+.mobile-menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mobile-menu button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* X 버튼 줄 (header 메인 줄과 같은 높이) */
+.mobile-menu__top {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  height: var(--space-8);
+  margin-right: calc(var(--space-2) * -1);
+}
+
+.mobile-menu .mobile-menu__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-7);
+  height: var(--space-7);
+  border-radius: var(--radius-full);
+}
+
+/* 위: 카테고리 메뉴 */
+.mobile-menu .mobile-menu__cat {
+  display: block;
+  width: 100%;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-line);
+  font-size: var(--font-size-md);
+  font-weight: 500;
+  text-align: left;
+  color: var(--color-text);
+}
+
+.mobile-menu .mobile-menu__cat--deal {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.mobile-menu .mobile-menu__cat:hover {
+  color: var(--color-primary);
+}
+
+/* 아래: 유틸 메뉴 (작은 글씨, 맨 아래로) */
+.mobile-menu .mobile-menu__util {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+  margin-top: auto;
+  padding-top: var(--space-6);
+}
+
+.mobile-menu .mobile-menu__util-btn {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-sub);
+}
+
+.mobile-menu .mobile-menu__util-btn:hover {
+  color: var(--color-text);
+}
+
+/* 768px 이상에서는 휴대폰 메뉴를 쓰지 않는다 */
+@media (min-width: 768px) {
+  .mobile-menu {
+    display: none;
+  }
+}

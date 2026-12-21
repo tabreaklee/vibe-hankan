@@ -1,6 +1,4 @@
+/* 메인 화면: 마지막 섹션과 footer 사이도 섹션 간격과 같게 비운다. */
 .home {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  padding-bottom: var(--section-gap);
 }
