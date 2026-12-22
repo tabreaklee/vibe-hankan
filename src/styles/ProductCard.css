@@ -53,6 +53,24 @@
   color: var(--color-text);
 }
 
+/* 할인 중일 때 줄 그은 정가 (할인가 앞에 작고 흐리게) */
+.product-card__price-old {
+  margin-right: var(--space-1);
+  font-size: var(--font-size-sm);
+  font-weight: 400;
+  color: var(--color-text-sub);
+}
+
+/* 화면에는 안 보이고 화면 읽기 프로그램만 읽는 글자 (정가/할인가 안내) */
+.product-card__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 @media (min-width: 768px) {
   .product-card__name {
     font-size: var(--font-size-md);
