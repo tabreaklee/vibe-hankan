@@ -1,0 +1,185 @@
+/* 상품 상세 modal - 색·글꼴·간격은 theme.css 변수만 쓴다. */
+.product-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 30; /* header(10), 휴대폰 메뉴(20) 위 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+
+/* 바깥 어두운 배경 */
+.product-modal__overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--color-overlay);
+}
+
+.product-modal__box {
+  position: relative;
+  width: 100%; /* 휴대폰에서는 화면 폭에 맞춘다 */
+  max-width: 760px;
+  max-height: calc(100vh - var(--space-8));
+  max-height: calc(100dvh - var(--space-8));
+  overflow-y: auto; /* 내용이 길면 modal 안에서만 스크롤 */
+  overscroll-behavior: contain;
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-drawer);
+}
+
+.product-modal__close {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-7);
+  height: var(--space-7);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-white);
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+}
+
+.product-modal__close:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* 이미지(크게) */
+.product-modal__thumb {
+  position: relative;
+  background: var(--color-white);
+}
+
+.product-modal__thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+/* 품절이면 사진 위에 표시 */
+.product-modal__soldout {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-overlay);
+  color: var(--color-white);
+  font-family: var(--font-title);
+  font-size: var(--font-size-2xl);
+}
+
+.product-modal__body {
+  padding: var(--space-5);
+}
+
+.product-modal__badges {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+}
+
+.product-modal__badge {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-full);
+  color: var(--color-white);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.product-modal__badge--new {
+  background: var(--color-accent);
+}
+
+.product-modal__badge--best {
+  background: var(--color-primary);
+}
+
+.product-modal__category {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-sub);
+}
+
+.product-modal__name {
+  margin: var(--space-1) 0 var(--space-3);
+  font-family: var(--font-title);
+  font-size: var(--font-size-xl);
+  font-weight: 400; /* Gowun Dodum 은 굵기가 하나뿐 */
+  color: var(--color-text);
+}
+
+.product-modal__price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-4);
+}
+
+.product-modal__price-old {
+  font-size: var(--font-size-md);
+  color: var(--color-text-sub);
+}
+
+.product-modal__price-now {
+  font-size: var(--font-size-xl);
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.product-modal__desc {
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-size-md);
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+.product-modal__stock {
+  margin: 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-line);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-sub);
+}
+
+.product-modal__stock.is-soldout {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* 화면에는 안 보이고 화면 읽기 프로그램만 읽는 글자 (정가/할인가 안내) */
+.product-modal__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* 넓은 화면: 사진 왼쪽, 정보 오른쪽 */
+@media (min-width: 768px) {
+  .product-modal__box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .product-modal__thumb img {
+    height: 100%;
+  }
+
+  .product-modal__body {
+    padding: var(--space-7) var(--space-6);
+  }
+}
