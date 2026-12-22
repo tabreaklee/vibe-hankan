@@ -1,7 +1,7 @@
 import '../styles/ProductCard.css'
 
 // 배포 주소(base: /vibe-hankan/)에서도 이미지가 보이도록 BASE_URL 을 붙인다.
-const imagePath = (file) => `${import.meta.env.BASE_URL}images/temp/${file}`
+const imagePath = (file) => `${import.meta.env.BASE_URL}images/products/${file}`
 
 function ProductCard({ product }) {
   return (

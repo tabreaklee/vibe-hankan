@@ -1,8 +1,26 @@
-/* hero banner - 분위기: 가볍다 / 깔끔하다 / 알뜰하다 (색·글꼴·간격은 theme.css 변수 사용) */
+/* hero slider - 분위기: 가볍다 / 깔끔하다 / 알뜰하다 (색·글꼴·간격은 theme.css 변수 사용) */
 .hero {
   position: relative;
   overflow: hidden;
-  background: var(--color-hero-bg); /* 배경 그림이 뜨기 전 자리 */
+  background: var(--color-hero-bg); /* 배경 사진이 뜨기 전 자리 */
+  touch-action: pan-y; /* 위아래 스크롤은 그대로, 옆으로 미는 것만 슬라이드가 받는다 */
+}
+
+/* 3장을 같은 칸에 겹쳐 쌓는다. 높이는 가장 긴 장에 맞춰진다. */
+.hero__track {
+  display: grid;
+}
+
+.hero__slide {
+  grid-area: 1 / 1;
+  position: relative;
+  opacity: 0;
+  transition: opacity var(--duration-hero-fade) ease;
+}
+
+.hero__slide.is-active {
+  opacity: 1;
+  z-index: 1;
 }
 
 .hero__bg {
@@ -11,16 +29,22 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 70% center;
-  /* 좁은 화면에서는 그림이 글자 뒤에 오므로 흐리게 해서 글자가 잘 보이게 한다 */
-  opacity: 0.35;
+}
+
+/* 사진 위 어두운 막: 흰 글자가 잘 읽히게 한다 */
+.hero__slide::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-hero-overlay);
 }
 
 .hero__inner {
   position: relative;
+  z-index: 1; /* 어두운 막 위로 */
   max-width: var(--container-width);
   margin: 0 auto;
-  padding: var(--space-8) var(--page-padding);
+  padding: var(--space-8) var(--page-padding) var(--space-9);
 }
 
 .hero__title {
@@ -29,7 +53,7 @@
   font-size: var(--font-size-2xl);
   font-weight: 400; /* Gowun Dodum 은 굵기가 하나뿐이라 400 으로 둔다 */
   line-height: 1.25;
-  color: var(--color-text);
+  color: var(--color-white);
 }
 
 .hero__desc {
@@ -37,7 +61,7 @@
   margin: var(--space-3) 0 var(--space-5);
   font-size: var(--font-size-md);
   line-height: 1.6;
-  color: var(--color-text-sub);
+  color: var(--color-white);
 }
 
 .hero__btn {
@@ -56,13 +80,88 @@
   background: var(--color-primary-dark);
 }
 
+/* prev / next 버튼 (휴대폰에서는 숨기고 swipe 로 넘긴다) */
+.hero__arrow {
+  display: none;
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-hero-control);
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.hero__arrow:hover {
+  background: var(--color-white);
+}
+
+/* 화살표 모양: 테두리 두 변을 꺾어서 그린다 */
+.hero__arrow::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid var(--color-text);
+  border-left: 2px solid var(--color-text);
+}
+
+.hero__arrow--prev {
+  left: var(--space-4);
+}
+
+.hero__arrow--prev::before {
+  transform: translate(-30%, -50%) rotate(-45deg);
+}
+
+.hero__arrow--next {
+  right: var(--space-4);
+}
+
+.hero__arrow--next::before {
+  transform: translate(-70%, -50%) rotate(135deg);
+}
+
+/* 아래 가운데 점 indicator (누르면 그 장으로 이동) */
+.hero__dots {
+  position: absolute;
+  left: 50%;
+  bottom: var(--space-4);
+  z-index: 2;
+  display: flex;
+  gap: var(--space-2);
+  transform: translateX(-50%);
+}
+
+.hero__dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-hero-control);
+  cursor: pointer;
+}
+
+.hero__dot.is-active {
+  width: 24px;
+  background: var(--color-primary);
+}
+
 @media (min-width: 768px) {
-  .hero__bg {
-    opacity: 1; /* 넓은 화면에서는 그림이 글자 오른쪽에 있어 겹치지 않는다 */
+  .hero__arrow {
+    display: block;
   }
 
   .hero__inner {
-    padding: calc(var(--space-10) + var(--space-4)) var(--page-padding);
+    /* 좌우는 prev / next 버튼과 글자가 겹치지 않게 넉넉히 비운다 */
+    padding: calc(var(--space-10) + var(--space-4)) var(--space-10);
   }
 
   .hero__title {
@@ -72,5 +171,12 @@
   .hero__desc {
     max-width: none;
     font-size: var(--font-size-lg);
+  }
+}
+
+/* '움직임 줄이기'를 켠 사람에게는 서서히 바뀌는 효과도 없앤다 */
+@media (prefers-reduced-motion: reduce) {
+  .hero__slide {
+    transition: none;
   }
 }
