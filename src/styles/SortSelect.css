@@ -1,0 +1,21 @@
+/* 정렬 선택 상자 - 색·글꼴·간격은 theme.css 변수만 쓴다. */
+.sort-select {
+  height: var(--space-7);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: var(--font-size-md); /* 16px 보다 작으면 아이폰에서 누를 때 화면이 확대된다 */
+  cursor: pointer;
+}
+
+.sort-select:hover {
+  border-color: var(--color-primary);
+}
+
+.sort-select:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}

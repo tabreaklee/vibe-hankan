@@ -1,0 +1,62 @@
+/* 상품 검색창 - 색·글꼴·간격은 theme.css 변수만 쓴다. */
+.search-box {
+  position: relative;
+}
+
+/* 넓은 화면: 옆의 가격대에 자리를 내주고 남는 만큼만 */
+@media (min-width: 768px) {
+  .search-box {
+    flex: 1;
+    max-width: var(--text-width);
+  }
+}
+
+.search-box__input {
+  display: block;
+  width: 100%;
+  height: var(--space-7);
+  padding: 0 var(--space-7) 0 var(--space-4); /* 오른쪽은 X 버튼 자리 */
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-full);
+  background: var(--color-white);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: var(--font-size-md); /* 16px 보다 작으면 아이폰에서 누를 때 화면이 확대된다 */
+  appearance: none;
+}
+
+.search-box__input::placeholder {
+  color: var(--color-text-sub);
+  opacity: 1;
+}
+
+.search-box__input:hover {
+  border-color: var(--color-primary);
+}
+
+.search-box__input:focus-visible,
+.search-box__clear:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+/* 브라우저가 기본으로 넣는 X 는 숨기고 우리 X 버튼만 쓴다 */
+.search-box__input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search-box__clear {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-7);
+  height: var(--space-7);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: none;
+  cursor: pointer;
+}

@@ -19,6 +19,7 @@
   background: none;
   font: inherit;
   color: var(--color-text);
+  text-decoration: none;
   cursor: pointer;
 }
 

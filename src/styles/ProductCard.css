@@ -55,10 +55,23 @@
 
 /* 할인 중일 때 줄 그은 정가 (할인가 앞에 작고 흐리게) */
 .product-card__price-old {
-  margin-right: var(--space-1);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
   font-weight: 400;
   color: var(--color-text-sub);
+}
+
+/* 할인률 (할인가 옆) */
+.product-card__rate {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* 폭이 좁으면 숫자 중간이 아니라 항목 사이에서만 줄이 바뀐다 */
+.product-card__price-old,
+.product-card__price-now,
+.product-card__rate {
+  white-space: nowrap;
 }
 
 /* 화면에는 안 보이고 화면 읽기 프로그램만 읽는 글자 (정가/할인가 안내) */

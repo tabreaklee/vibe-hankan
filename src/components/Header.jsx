@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { flushSync } from 'react-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { utilMenu, categoryMenu, iconMenu } from '../data/gnb.js'
+import { DEAL_MENU, productsPath } from '../data/productTabs.js'
+import { SEARCH_ID } from '../data/sections.js'
 import MobileMenu from './MobileMenu.jsx'
 import '../styles/Header.css'
 
@@ -9,10 +12,14 @@ const imagePath = (file) => `${import.meta.env.BASE_URL}images/temp/${file}`
 
 // 1,000원 코너는 강조 색으로 보여 준다.
 const catClassName = (item) =>
-  item === '1,000원 코너' ? 'header__cat header__cat--deal' : 'header__cat'
+  item === DEAL_MENU ? 'header__cat header__cat--deal' : 'header__cat'
 
-// 화면이 아직 없어서 메뉴와 아이콘은 이동하지 않는 버튼으로 만든다.
+// 카테고리 메뉴는 상품 목록 화면의 그 tab 으로, 1,000원 코너는 가격대 1,000원으로 이동한다.
+// 검색 아이콘은 상품 목록 화면의 검색창으로 간다.
+// 화면이 아직 없는 유틸 메뉴, 찜·장바구니 아이콘은 이동하지 않는 버튼으로 둔다.
 function Header() {
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
   const [isScrolled, setIsScrolled] = useState(false) // 스크롤을 내렸는지 (그림자)
   const [isMenuOpen, setIsMenuOpen] = useState(false) // 휴대폰 메뉴가 열렸는지
 
@@ -30,6 +37,14 @@ function Header() {
   // 메인 화면에서 로고를 누르면 맨 위로 올라간다. (다른 화면에서는 메인으로 이동)
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  // 검색 아이콘: 상품 목록 화면으로 가서 검색창에 초점을 둔다. (이미 그 화면이면 tab 은 그대로)
+  // 휴대폰 키보드는 누른 순간에 초점을 줘야 뜨므로, flushSync 로 화면을 바로 바꾼 뒤 초점을 준다.
+  const goToSearch = () => {
+    if (pathname !== '/products') flushSync(() => navigate('/products'))
+    window.scrollTo(0, 0)
+    document.getElementById(SEARCH_ID)?.focus({ preventScroll: true })
   }
 
   return (
@@ -59,9 +74,9 @@ function Header() {
             <ul className="header__cat-list">
               {categoryMenu.map((item) => (
                 <li key={item}>
-                  <button type="button" className={catClassName(item)}>
+                  <Link to={productsPath(item)} className={catClassName(item)}>
                     {item}
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -78,6 +93,7 @@ function Header() {
                       ? item.label
                       : `${item.label} ${item.count}개`
                   }
+                  onClick={item.label === '검색' ? goToSearch : undefined}
                 >
                   <img src={imagePath(item.icon)} alt="" width="24" height="24" />
                   {item.count !== undefined && (

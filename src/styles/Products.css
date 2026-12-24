@@ -1,0 +1,71 @@
+/* 상품 목록 화면 - 색·글꼴·간격은 theme.css 변수만 쓴다.
+   화면 틀과 제목은 global.css 의 .section, .section__title 을 쓴다. */
+.products {
+  padding-bottom: var(--section-gap);
+}
+
+/* 검색창과 가격대: 휴대폰은 위아래, 넓은 화면은 옆으로 */
+.products__filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .products__filters {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-4);
+    margin-top: var(--space-2);
+  }
+}
+
+/* 검색창·가격대 아래 한 줄: 왼쪽 결과 개수, 오른쪽 정렬 */
+.products__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: var(--space-2) 0 var(--space-1);
+}
+
+.products__count {
+  min-width: 0; /* 검색어가 길면 정렬을 밀어내지 않고 줄을 바꾼다 */
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-sub);
+}
+
+.products__empty {
+  padding: var(--space-10) 0;
+  font-size: var(--font-size-md);
+  text-align: center;
+  color: var(--color-text-sub);
+}
+
+.products__empty-text {
+  margin: 0;
+}
+
+.products__clear {
+  margin-top: var(--space-4);
+  padding: var(--space-2) var(--space-5);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: var(--color-white);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.products__clear:hover {
+  background: var(--color-primary-dark);
+}
+
+.products__clear:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}

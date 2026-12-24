@@ -1,6 +1,6 @@
 /* 상품 목록 - card grid (색·글꼴·간격은 theme.css 변수 사용)
    섹션 틀과 제목은 global.css 의 .section, .section__title 을 쓴다. */
-.product-list__grid {
+.product-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: var(--space-5) var(--space-3);
@@ -10,7 +10,7 @@
 }
 
 @media (min-width: 768px) {
-  .product-list__grid {
+  .product-grid {
     grid-template-columns: repeat(4, 1fr);
     gap: var(--space-7) var(--space-5);
   }

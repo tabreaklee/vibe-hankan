@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { BEST_ID } from '../data/sections.js'
+import { Link } from 'react-router-dom'
 import { heroSlides } from '../data/heroSlides.js'
+import { productsPath } from '../data/productTabs.js'
 import '../styles/HeroBanner.css'
 
 // 배포 주소(base: /vibe-hankan/)에서도 이미지가 보이도록 BASE_URL 을 붙인다.
@@ -58,14 +59,6 @@ function HeroBanner() {
     if (distance >= SWIPE_DISTANCE) goPrev()
   }
 
-  // HashRouter 는 주소의 # 을 화면 이동에 쓰므로, href="#..." 대신 스크롤 함수로 이동한다.
-  const scrollToProducts = () => {
-    const target = document.getElementById(BEST_ID)
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
-  }
-
   return (
     <section
       className="hero"
@@ -102,9 +95,9 @@ function HeroBanner() {
                   {slide.title}
                 </Title>
                 <p className="hero__desc">{slide.desc}</p>
-                <button type="button" className="hero__btn" onClick={scrollToProducts}>
+                <Link to={productsPath(slide.menu)} className="hero__btn">
                   {slide.button}
-                </button>
+                </Link>
               </div>
             </div>
           )

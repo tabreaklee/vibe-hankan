@@ -1,0 +1,55 @@
+/* 옆으로 나란한 선택 버튼 (카테고리 tab, 가격대) - 색·글꼴·간격은 theme.css 변수만 쓴다. */
+.pill-links {
+  min-width: 0; /* 자리가 좁으면 줄어들어 안에서 옆으로 밀린다 */
+}
+
+.pill-links__list {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0 calc(-1 * var(--space-1)); /* 아래 padding 만큼 되돌려 제목과 왼쪽 줄을 맞춘다 */
+  padding: var(--space-1); /* 키보드 초점 테두리가 잘리지 않게 */
+  list-style: none;
+  overflow-x: auto; /* 휴대폰에서 넘치면 옆으로 밀어서 본다 */
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+
+.pill-links__list::-webkit-scrollbar {
+  display: none;
+}
+
+.pill-links__item {
+  display: block;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-full);
+  background: var(--color-white);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.pill-links__item:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.pill-links__item:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+/* 고른 버튼: 주 색 */
+.pill-links__item[aria-current] {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-weight: 700;
+}
+
+@media (min-width: 768px) {
+  .pill-links__item {
+    font-size: var(--font-size-md);
+  }
+}

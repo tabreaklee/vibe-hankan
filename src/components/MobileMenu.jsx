@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
 import { utilMenu, categoryMenu } from '../data/gnb.js'
+import { DEAL_MENU, productsPath } from '../data/productTabs.js'
 import '../styles/MobileMenu.css'
 
 // 배포 주소(base: /vibe-hankan/)에서도 이미지가 보이도록 BASE_URL 을 붙인다.
@@ -60,22 +62,20 @@ function MobileMenu({ isOpen, onClose }) {
           </button>
         </div>
 
-        {/* 위: 카테고리 메뉴 (화면이 아직 없어서 누르면 메뉴만 닫힌다) */}
+        {/* 위: 카테고리 메뉴 (상품 목록 화면의 그 tab 이나 가격대로 이동) */}
         <nav aria-label="카테고리 메뉴">
           <ul className="mobile-menu__cats">
             {categoryMenu.map((item) => (
               <li key={item}>
-                <button
-                  type="button"
+                <Link
+                  to={productsPath(item)}
                   className={
-                    item === '1,000원 코너'
-                      ? 'mobile-menu__cat mobile-menu__cat--deal'
-                      : 'mobile-menu__cat'
+                    item === DEAL_MENU ? 'mobile-menu__cat mobile-menu__cat--deal' : 'mobile-menu__cat'
                   }
                   onClick={onClose}
                 >
                   {item}
-                </button>
+                </Link>
               </li>
             ))}
           </ul>

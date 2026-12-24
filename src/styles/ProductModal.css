@@ -29,11 +29,13 @@
   box-shadow: var(--shadow-drawer);
 }
 
+/* 휴대폰: modal 안을 스크롤해도 X 버튼이 위에 붙어 항상 보인다.
+   아래쪽 음수 여백은 버튼이 자리를 차지하지 않고 사진 위에 겹치게 한다. */
 .product-modal__close {
-  position: absolute;
+  position: sticky;
   top: var(--space-2);
-  right: var(--space-2);
   z-index: 1;
+  margin: var(--space-2) var(--space-2) calc(-1 * (var(--space-7) + var(--space-2))) auto;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -173,6 +175,12 @@
   .product-modal__box {
     display: grid;
     grid-template-columns: 1fr 1fr;
+  }
+
+  .product-modal__close {
+    position: absolute;
+    right: var(--space-2);
+    margin: 0;
   }
 
   .product-modal__thumb img {

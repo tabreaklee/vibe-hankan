@@ -7,7 +7,8 @@ import App from './App.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <HashRouter>
+    {/* useTransitions={false}: 주소가 바뀌면 화면도 바로 바뀐다. (GNB 검색 아이콘 → 검색창 초점에 필요) */}
+    <HashRouter useTransitions={false}>
       <App />
     </HashRouter>
   </StrictMode>,
