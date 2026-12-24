@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <!-- 임시 카테고리 상품 그림 (가상) - 글자 없음 -->
+  <rect width="400" height="400" fill="#e3f3ec"/>
+  <g fill="none" stroke="#3f9a77" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><rect x="140" y="190" width="120" height="84" rx="16"/><path d="M170 190v-60M200 190v-72M230 190v-60"/></g>
+</svg>

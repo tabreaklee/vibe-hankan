@@ -33,3 +33,20 @@
 | 강조 | #3E7C59 |
 | 제목 글꼴 | Gowun Dodum |
 | 본문 글꼴 | Noto Sans KR |
+
+## 상품 데이터
+
+상품은 모두 24개(카테고리마다 6개)이고, 가상 데이터는 `src/data/products.js` 에 있다.
+
+| 항목 | 데이터 이름 | 내용 |
+| --- | --- | --- |
+| id | id | 상품을 구분하는 영문 소문자 이름 |
+| 상품명 | name | 화면에 보이는 이름 |
+| 카테고리 | category | 수납 / 주방 / 욕실 / 문구 |
+| 정가 | price | 원 단위 숫자 |
+| 할인가 | salePrice | 원 단위 숫자, 없으면 비움(null) |
+| 재고 | stock | 수량, 0이면 품절 |
+| 이미지 | image | public/images/products 안의 파일 이름 |
+| 설명 | desc | 한 줄 설명 |
+| 신상품 | isNew | 예(true) / 아니오(false) |
+| 베스트 | best | 예(true) / 아니오(false) |
