@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { utilMenu, categoryMenu, iconMenu } from '../data/gnb.js'
 import { DEAL_MENU, productsPath } from '../data/productTabs.js'
 import { SEARCH_ID } from '../data/sections.js'
+import { useWishIds } from '../data/wishlist.js'
 import MobileMenu from './MobileMenu.jsx'
 import '../styles/Header.css'
 
@@ -20,8 +21,14 @@ const catClassName = (item) =>
 function Header() {
   const navigate = useNavigate()
   const { pathname } = useLocation()
+  const wishCount = useWishIds().length // 찜한 상품 개수
   const [isScrolled, setIsScrolled] = useState(false) // 스크롤을 내렸는지 (그림자)
   const [isMenuOpen, setIsMenuOpen] = useState(false) // 휴대폰 메뉴가 열렸는지
+
+  // 찜 아이콘의 숫자는 실제로 찜한 개수로 바꾼다.
+  const icons = iconMenu.map((item) =>
+    item.label === '찜' ? { ...item, count: wishCount } : item,
+  )
 
   // 스크롤을 조금이라도 내리면 header 아래에 그림자를 넣는다.
   useEffect(() => {
@@ -83,7 +90,7 @@ function Header() {
           </nav>
 
           <ul className="header__icons">
-            {iconMenu.map((item) => (
+            {icons.map((item) => (
               <li key={item.label}>
                 <button
                   type="button"

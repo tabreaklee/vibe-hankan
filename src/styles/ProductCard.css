@@ -12,6 +12,30 @@
   cursor: pointer;
 }
 
+/* card 버튼과 찜 버튼을 겹쳐 놓는 틀 */
+.product-card-wrap {
+  position: relative;
+}
+
+/* 이미지와 같은 크기(정사각형)로 겹친 투명한 판. 하트만 오른쪽 아래에 놓고,
+   나머지 부분을 누르면 아래의 card 가 눌린다. */
+.product-card__wish {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: var(--space-2);
+  pointer-events: none;
+}
+
+.product-card__wish .wish-button {
+  pointer-events: auto;
+}
+
 .product-card:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 4px;

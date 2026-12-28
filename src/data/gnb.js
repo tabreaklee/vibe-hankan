@@ -14,7 +14,7 @@ export const categoryMenu = [
   '1,000원 코너',
 ]
 
-// count 가 있는 아이콘은 옆에 작은 숫자를 보여 준다. (지금은 가상 값 0)
+// count 가 있는 아이콘은 옆에 작은 숫자를 보여 준다. (찜은 Header 가 찜한 개수로 바꾼다. 장바구니는 지금은 가상 값 0)
 export const iconMenu = [
   { label: '검색', icon: 'icon-search.svg' },
   { label: '찜', icon: 'icon-heart.svg', count: 0 },

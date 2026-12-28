@@ -1,0 +1,33 @@
+/* 찜(하트) 버튼 - 색·간격은 theme.css 변수만 쓴다.
+   위치(이미지 오른쪽 아래)는 ProductCard.css 의 .product-card__wish 가 정한다. */
+.wish-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-7);
+  height: var(--space-7);
+  padding: 0;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-full);
+  background: var(--color-white);
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.wish-button svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 찜한 상품: 속을 채운 하트 */
+.wish-button.is-wished svg {
+  fill: currentColor;
+}
+
+.wish-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
