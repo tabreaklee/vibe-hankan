@@ -1,6 +1,14 @@
 /* 이용 안내 - 색·글꼴·간격은 theme.css 변수만 쓴다.
    섹션 틀과 제목은 global.css 의 .section, .section__title 을 쓴다. */
 
+/* 바탕색은 화면 끝까지 채우고, 내용은 다른 섹션과 같은 너비로 둔다 */
+.section.guide {
+  max-width: none;
+  padding-right: max(var(--page-padding), calc((100% - var(--container-width)) / 2 + var(--page-padding)));
+  padding-left: max(var(--page-padding), calc((100% - var(--container-width)) / 2 + var(--page-padding)));
+  background: var(--color-sub-light);
+}
+
 /* 좁은 화면: 세로로 */
 .guide__steps {
   display: grid;

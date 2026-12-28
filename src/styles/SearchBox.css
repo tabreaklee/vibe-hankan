@@ -1,13 +1,14 @@
 /* 상품 검색창 - 색·글꼴·간격은 theme.css 변수만 쓴다. */
 .search-box {
   position: relative;
+  width: 100%;
 }
 
-/* 넓은 화면: 옆의 가격대에 자리를 내주고 남는 만큼만 */
+/* 넓은 화면: 너비를 고정하고, 옆의 가격대가 남는 자리를 쓴다 */
 @media (min-width: 768px) {
   .search-box {
-    flex: 1;
-    max-width: var(--text-width);
+    flex-shrink: 0;
+    width: var(--search-width);
   }
 }
 

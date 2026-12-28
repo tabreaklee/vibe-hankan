@@ -167,8 +167,12 @@
   }
 
   .hero__inner {
-    /* 좌우는 prev / next 버튼과 글자가 겹치지 않게 넉넉히 비운다 */
-    padding: calc(var(--space-10) + var(--space-4)) var(--space-10);
+    /* 좌우는 다른 섹션과 같은 여백. 화면이 좁아 prev / next 버튼과 글자가 겹칠 때만 최대 80px 까지 늘린다 */
+    --hero-side: max(
+      var(--page-padding),
+      calc(var(--space-10) - max(0px, (100% - var(--container-width)) / 2))
+    );
+    padding: calc(var(--space-10) + var(--space-4)) var(--hero-side);
   }
 
   .hero__title {

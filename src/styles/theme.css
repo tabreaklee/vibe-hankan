@@ -10,6 +10,7 @@
 
   /* 색 - 시안에 맞춰 만든 보조 값 */
   --color-primary-dark: #9a3f33; /* 주 색 버튼에 마우스를 올렸을 때 */
+  --color-sub-light: #f8f7ed; /* 아주 연한 보조 색: 이용 안내 바탕 */
   --color-text-sub: #5e5550; /* 흐린 글자: 유틸 메뉴, 설명 */
   --color-line: #e6e3d8; /* 얇은 선 */
   --color-hero-bg: #f4f3e6; /* hero 배경 그림과 같은 연한 보조 색 */
@@ -50,14 +51,15 @@
   /* 모서리·너비 */
   --radius-md: 12px;
   --radius-full: 999px;
-  --container-width: 1200px;
+  --container-width: 1200px; /* 안쪽 내용의 최대 너비 (좌우 여백 포함) */
   --drawer-width: 280px; /* 휴대폰 메뉴 너비 */
   --category-width: 620px; /* 넓은 화면 카테고리 아이콘 목록 너비 */
+  --search-width: 320px; /* 넓은 화면 상품 검색창 너비 */
   --text-width: 420px; /* 좁은 화면 hero 설명 글 너비 */
 
-  /* 영역(섹션) 사이 간격 - 모든 섹션이 같은 값을 쓴다 */
-  --section-gap: var(--space-8);
-  --page-padding: var(--space-4); /* 화면 좌우 여백 */
+  /* 메인 섹션의 위아래 안쪽 여백 - 모든 섹션이 같은 값을 쓴다 */
+  --section-padding: 48px;
+  --page-padding: 20px; /* 안쪽 내용의 좌우 여백 */
   --hero-height: 390px; /* hero 최소 높이: 휴대폰(390px)에서 1:1 */
 
   --duration: 0.25s; /* 메뉴가 열리고 닫히는 시간 */
@@ -69,8 +71,7 @@
 
 @media (min-width: 768px) {
   :root {
-    --section-gap: var(--space-10);
-    --page-padding: var(--space-5);
+    --section-padding: var(--space-10);
     --hero-height: 480px;
   }
 }

@@ -2,7 +2,7 @@
    화면 틀과 제목은 global.css 의 .section, .section__title 을 쓴다. */
 .products {
   padding-top: var(--space-5); /* 첫 상품이 빨리 보이게 메인 섹션보다 좁게 */
-  padding-bottom: var(--section-gap);
+  padding-bottom: var(--space-8);
 }
 
 .products .section__title {
@@ -12,6 +12,7 @@
 @media (min-width: 768px) {
   .products {
     padding-top: var(--space-7);
+    padding-bottom: var(--space-10);
   }
 
   .products .section__title {

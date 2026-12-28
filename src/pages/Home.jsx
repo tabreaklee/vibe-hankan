@@ -4,7 +4,6 @@ import ProductList from '../components/ProductList.jsx'
 import GuideSteps from '../components/GuideSteps.jsx'
 import { bestProducts, newProducts } from '../data/products.js'
 import { BEST_ID, NEW_ID } from '../data/sections.js'
-import '../styles/Home.css'
 
 // 메인 섹션 순서 (docs/brief.md 6번):
 // GNB(App.jsx) → hero 배너 → 카테고리 바로가기 → 베스트 → 신상품 → 이용 안내 → footer(App.jsx)

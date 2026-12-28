@@ -1,13 +1,19 @@
 /* 띠배너 - 색·글꼴·간격은 theme.css 변수만 쓴다.
    sticky 가 아니라서 스크롤하면 위로 올라가고 GNB 만 붙어 있다. */
 .top-banner {
-  display: flex;
-  align-items: center;
-  height: var(--space-7);
-  /* 왼쪽을 X 버튼 너비만큼 더 비워서 글자가 화면 가운데에 오게 */
-  padding: 0 var(--space-2) 0 calc(var(--space-2) + var(--space-7));
   background: var(--color-accent);
   color: var(--color-white);
+}
+
+/* 바탕색은 화면 끝까지, 글자와 X 버튼은 다른 섹션과 같은 너비 안에 */
+.top-banner__inner {
+  display: flex;
+  align-items: center;
+  max-width: var(--container-width);
+  height: var(--space-7);
+  margin: 0 auto;
+  /* 왼쪽을 X 버튼 너비만큼 더 비워서 글자가 화면 가운데에 오게 */
+  padding: 0 var(--page-padding) 0 calc(var(--page-padding) + var(--space-7));
 }
 
 /* 항상 한 줄: 자리가 모자라면 말줄임표(…) */
