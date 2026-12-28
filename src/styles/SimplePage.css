@@ -1,0 +1,30 @@
+/* 내용이 짧은 화면(준비 중, 없는 주소) - 색·글꼴·간격은 theme.css 변수만 쓴다. */
+.simple-page {
+  min-height: 50vh; /* 내용이 짧아도 footer 가 너무 위로 올라오지 않게 */
+  text-align: center;
+}
+
+.simple-page__text {
+  margin: 0;
+  font-size: var(--font-size-md);
+  color: var(--color-text-sub);
+}
+
+.simple-page__btn {
+  display: inline-block;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.simple-page__btn:hover {
+  background: var(--color-primary-dark);
+}
+
+.simple-page__btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}

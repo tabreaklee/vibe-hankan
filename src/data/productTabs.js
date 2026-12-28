@@ -44,3 +44,12 @@ export const productsPath = (name) =>
   name === DEAL_MENU
     ? productsUrl({ price: '1000' })
     : productsUrl({ tab: productTabs.find((tab) => tab.name === name)?.id })
+
+// 지금 주소와 같은 카테고리 메뉴 이름. 상품 목록 화면이 아니면 null
+// 전체 tab 에서 1,000원만 볼 때는 '1,000원 코너', 나머지는 선택된 tab 과 같은 메뉴
+export const currentCategory = (pathname, search) => {
+  if (pathname !== '/products') return null
+  const params = new URLSearchParams(search)
+  const tab = findTab(params.get('tab'))
+  return tab.id === 'all' && params.get('price') === '1000' ? DEAL_MENU : tab.name
+}

@@ -21,10 +21,52 @@ body {
   scroll-margin-top: var(--scroll-offset);
 }
 
+/* 바탕색이 있는 섹션: 바탕은 화면 끝까지 채우고, 내용은 다른 섹션과 같은 너비로 둔다 */
+.section--sub,
+.section--sub-light,
+.section--white {
+  --side: max(var(--page-padding), calc((100% - var(--container-width)) / 2 + var(--page-padding)));
+  max-width: none;
+  padding-right: var(--side);
+  padding-left: var(--side);
+}
+
+.section--sub {
+  background: var(--color-sub);
+}
+
+.section--sub-light {
+  background: var(--color-sub-light);
+}
+
+.section--white {
+  background: var(--color-white);
+}
+
 .section__title {
   margin: 0 0 var(--space-5);
   font-family: var(--font-title);
   font-size: var(--font-size-section);
   font-weight: 400; /* Gowun Dodum 은 굵기가 하나뿐 */
   color: var(--color-text);
+}
+
+/* 제목 오른쪽에 링크가 있는 섹션의 제목 줄 */
+.section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.section__more {
+  flex-shrink: 0;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.section__more:hover {
+  color: var(--color-primary);
 }

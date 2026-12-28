@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react'
+import { flushSync } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { utilMenu, categoryMenu } from '../data/gnb.js'
 import { DEAL_MENU, productsPath } from '../data/productTabs.js'
+import { scrollToCustomerCenter } from '../data/sections.js'
 import '../styles/MobileMenu.css'
 
 // 배포 주소(base: /vibe-hankan/)에서도 이미지가 보이도록 BASE_URL 을 붙인다.
@@ -10,7 +12,8 @@ const closeIcon = `${import.meta.env.BASE_URL}images/temp/icon-close.svg`
 // 휴대폰(767px 이하)에서 햄버거 버튼을 누르면 오른쪽에서 밀려 나오는 메뉴
 // 위: 카테고리 메뉴 / 아래: 유틸 메뉴
 // 닫기: X 버튼, 메뉴 밖 어두운 막, 메뉴 항목, Esc 키, 화면이 넓어질 때
-function MobileMenu({ isOpen, onClose }) {
+// category, pathname: 지금 보고 있는 카테고리 메뉴와 화면 주소 (그 메뉴를 주 색으로)
+function MobileMenu({ isOpen, onClose, category, pathname }) {
   const closeBtnRef = useRef(null)
 
   useEffect(() => {
@@ -37,6 +40,12 @@ function MobileMenu({ isOpen, onClose }) {
       wide.removeEventListener('change', handleWide)
     }
   }, [isOpen, onClose])
+
+  // 메뉴를 먼저 닫아 뒤 화면의 스크롤을 풀고, footer 고객센터로 내려간다.
+  const goToCustomerCenter = () => {
+    flushSync(onClose)
+    scrollToCustomerCenter()
+  }
 
   return (
     <div className={isOpen ? 'mobile-menu is-open' : 'mobile-menu'}>
@@ -72,6 +81,7 @@ function MobileMenu({ isOpen, onClose }) {
                   className={
                     item === DEAL_MENU ? 'mobile-menu__cat mobile-menu__cat--deal' : 'mobile-menu__cat'
                   }
+                  aria-current={item === category ? 'page' : undefined}
                   onClick={onClose}
                 >
                   {item}
@@ -84,10 +94,21 @@ function MobileMenu({ isOpen, onClose }) {
         {/* 아래: 유틸 메뉴 */}
         <ul className="mobile-menu__util">
           {utilMenu.map((item) => (
-            <li key={item}>
-              <button type="button" className="mobile-menu__util-btn" onClick={onClose}>
-                {item}
-              </button>
+            <li key={item.name}>
+              {item.to ? (
+                <Link
+                  to={item.to}
+                  className="mobile-menu__util-btn"
+                  aria-current={item.to === pathname ? 'page' : undefined}
+                  onClick={onClose}
+                >
+                  {item.name}
+                </Link>
+              ) : (
+                <button type="button" className="mobile-menu__util-btn" onClick={goToCustomerCenter}>
+                  {item.name}
+                </button>
+              )}
             </li>
           ))}
         </ul>

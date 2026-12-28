@@ -9,7 +9,7 @@ const imagePath = (file) => `${import.meta.env.BASE_URL}images/temp/${file}`
 // 누르면 상품 목록 화면의 그 카테고리 tab 으로 이동한다.
 function CategoryShortcut() {
   return (
-    <section className="section" aria-labelledby="category-title">
+    <section className="section section--sub" aria-labelledby="category-title">
       <h2 id="category-title" className="section__title">
         카테고리 바로가기
       </h2>

@@ -11,6 +11,8 @@
   /* 색 - 시안에 맞춰 만든 보조 값 */
   --color-primary-dark: #9a3f33; /* 주 색 버튼에 마우스를 올렸을 때 */
   --color-sub-light: #f8f7ed; /* 아주 연한 보조 색: 이용 안내 바탕 */
+  --color-footer-bg: #2c2623; /* footer 어두운 바탕 (글자 색과 같은 값) */
+  --color-footer-line: rgba(255, 255, 255, 0.2); /* 어두운 바탕 위 얇은 선 */
   --color-text-sub: #5e5550; /* 흐린 글자: 유틸 메뉴, 설명 */
   --color-line: #e6e3d8; /* 얇은 선 */
   --color-hero-bg: #f4f3e6; /* hero 배경 그림과 같은 연한 보조 색 */
@@ -63,6 +65,7 @@
   --hero-height: 390px; /* hero 최소 높이: 휴대폰(390px)에서 1:1 */
 
   --duration: 0.25s; /* 메뉴가 열리고 닫히는 시간 */
+  --duration-marquee: 12s; /* 띠배너 글자가 오른쪽에서 왼쪽 끝까지 가는 시간 */
   --duration-hero-fade: 0.6s; /* hero 슬라이드가 서서히 바뀌는 시간 */
 
   /* 위에 붙는 header 에 제목이 가려지지 않게 비워 둘 높이 */

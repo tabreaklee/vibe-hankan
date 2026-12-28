@@ -1,7 +1,6 @@
-/* footer - 색·글꼴·간격은 theme.css 변수만 쓴다. */
+/* footer - 어두운 바탕에 밝은 글자 (색·글꼴·간격은 theme.css 변수만 쓴다) */
 .footer {
-  border-top: 1px solid var(--color-line);
-  background: var(--color-white);
+  background: var(--color-footer-bg);
 }
 
 .footer__inner {
@@ -21,31 +20,36 @@
   margin: 0;
 }
 
+/* GNB 에서 내려왔을 때 위에 붙은 header 에 가려지지 않게 */
+.footer__col--customer {
+  scroll-margin-top: var(--scroll-offset);
+}
+
 .footer__logo {
   margin-bottom: var(--space-2);
   font-family: var(--font-title);
   font-size: var(--font-size-lg);
-  color: var(--color-primary);
+  color: var(--color-white);
 }
 
 .footer__heading {
   margin: 0 0 var(--space-2);
   font-size: var(--font-size-md);
   font-weight: 700;
-  color: var(--color-text);
+  color: var(--color-white);
 }
 
 .footer__phone {
   margin-bottom: var(--space-1);
   font-size: var(--font-size-lg);
   font-weight: 700;
-  color: var(--color-text);
+  color: var(--color-white);
 }
 
 .footer__text {
   font-size: var(--font-size-sm);
   line-height: 1.7;
-  color: var(--color-text-sub);
+  color: var(--color-sub);
 }
 
 .footer__list {
@@ -59,7 +63,7 @@
   justify-content: flex-end;
   margin-top: var(--space-6);
   padding-top: var(--space-4);
-  border-top: 1px solid var(--color-line);
+  border-top: 1px solid var(--color-footer-line);
 }
 
 .footer__admin {
@@ -68,13 +72,13 @@
   background: none;
   font: inherit;
   font-size: var(--font-size-xs);
-  color: var(--color-text-sub);
+  color: var(--color-sub);
   text-decoration: underline;
   cursor: pointer;
 }
 
 .footer__admin:hover {
-  color: var(--color-text);
+  color: var(--color-white);
 }
 
 /* 넓은 화면: 가로 3단 */

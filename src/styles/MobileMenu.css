@@ -114,10 +114,18 @@
 .mobile-menu .mobile-menu__util-btn {
   font-size: var(--font-size-sm);
   color: var(--color-text-sub);
+  text-decoration: none;
 }
 
 .mobile-menu .mobile-menu__util-btn:hover {
   color: var(--color-text);
+}
+
+/* 지금 보고 있는 화면의 메뉴: 주 색 */
+.mobile-menu .mobile-menu__cat[aria-current],
+.mobile-menu .mobile-menu__util-btn[aria-current] {
+  color: var(--color-primary);
+  font-weight: 700;
 }
 
 /* 768px 이상에서는 휴대폰 메뉴를 쓰지 않는다 */

@@ -2,8 +2,8 @@ import { useCallback, useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { utilMenu, categoryMenu, iconMenu } from '../data/gnb.js'
-import { DEAL_MENU, productsPath } from '../data/productTabs.js'
-import { SEARCH_ID } from '../data/sections.js'
+import { currentCategory, DEAL_MENU, productsPath } from '../data/productTabs.js'
+import { SEARCH_ID, scrollToCustomerCenter } from '../data/sections.js'
 import { useWishIds } from '../data/wishlist.js'
 import MobileMenu from './MobileMenu.jsx'
 import '../styles/Header.css'
@@ -17,10 +17,12 @@ const catClassName = (item) =>
 
 // 카테고리 메뉴는 상품 목록 화면의 그 tab 으로, 1,000원 코너는 가격대 1,000원으로 이동한다.
 // 검색 아이콘은 상품 목록 화면의 검색창으로 간다.
-// 화면이 아직 없는 유틸 메뉴, 찜·장바구니 아이콘은 이동하지 않는 버튼으로 둔다.
+// 유틸 메뉴와 찜·장바구니 아이콘은 gnb.js 의 주소(to)로 이동하고, 고객센터는 footer 로 내려간다.
+// 지금 보고 있는 화면의 메뉴는 aria-current 를 붙여 주 색으로 보여 준다.
 function Header() {
   const navigate = useNavigate()
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
+  const category = currentCategory(pathname, search) // 지금 보고 있는 카테고리 메뉴
   const wishCount = useWishIds().length // 찜한 상품 개수
   const [isScrolled, setIsScrolled] = useState(false) // 스크롤을 내렸는지 (그림자)
   const [isMenuOpen, setIsMenuOpen] = useState(false) // 휴대폰 메뉴가 열렸는지
@@ -61,10 +63,20 @@ function Header() {
         <div className="header__util">
           <ul className="header__inner header__util-list">
             {utilMenu.map((item) => (
-              <li key={item}>
-                <button type="button" className="header__util-btn">
-                  {item}
-                </button>
+              <li key={item.name}>
+                {item.to ? (
+                  <Link
+                    to={item.to}
+                    className="header__util-btn"
+                    aria-current={item.to === pathname ? 'page' : undefined}
+                  >
+                    {item.name}
+                  </Link>
+                ) : (
+                  <button type="button" className="header__util-btn" onClick={scrollToCustomerCenter}>
+                    {item.name}
+                  </button>
+                )}
               </li>
             ))}
           </ul>
@@ -81,7 +93,11 @@ function Header() {
             <ul className="header__cat-list">
               {categoryMenu.map((item) => (
                 <li key={item}>
-                  <Link to={productsPath(item)} className={catClassName(item)}>
+                  <Link
+                    to={productsPath(item)}
+                    className={catClassName(item)}
+                    aria-current={item === category ? 'page' : undefined}
+                  >
                     {item}
                   </Link>
                 </li>
@@ -92,21 +108,25 @@ function Header() {
           <ul className="header__icons">
             {icons.map((item) => (
               <li key={item.label}>
-                <button
-                  type="button"
-                  className="header__icon"
-                  aria-label={
-                    item.count === undefined
-                      ? item.label
-                      : `${item.label} ${item.count}개`
-                  }
-                  onClick={item.label === '검색' ? goToSearch : undefined}
-                >
-                  <img src={imagePath(item.icon)} alt="" width="24" height="24" />
-                  {item.count !== undefined && (
+                {item.to ? (
+                  <Link
+                    to={item.to}
+                    className="header__icon"
+                    aria-label={`${item.label} ${item.count}개`}
+                  >
+                    <img src={imagePath(item.icon)} alt="" width="24" height="24" />
                     <span className="header__badge">{item.count}</span>
-                  )}
-                </button>
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    className="header__icon"
+                    aria-label={item.label}
+                    onClick={goToSearch}
+                  >
+                    <img src={imagePath(item.icon)} alt="" width="24" height="24" />
+                  </button>
+                )}
               </li>
             ))}
             {/* 햄버거 버튼 (휴대폰에서만 보인다) */}
@@ -126,7 +146,12 @@ function Header() {
         </div>
       </header>
 
-      <MobileMenu isOpen={isMenuOpen} onClose={closeMenu} />
+      <MobileMenu
+        isOpen={isMenuOpen}
+        onClose={closeMenu}
+        category={category}
+        pathname={pathname}
+      />
     </>
   )
 }
