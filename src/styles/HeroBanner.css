@@ -14,6 +14,10 @@
 .hero__slide {
   grid-area: 1 / 1;
   position: relative;
+  /* 글자와 버튼은 위아래 가운데에 */
+  display: flex;
+  align-items: center;
+  min-height: var(--hero-height);
   opacity: 0;
   transition: opacity var(--duration-hero-fade) ease;
 }
@@ -42,6 +46,7 @@
 .hero__inner {
   position: relative;
   z-index: 1; /* 어두운 막 위로 */
+  width: 100%;
   max-width: var(--container-width);
   margin: 0 auto;
   padding: var(--space-8) var(--page-padding) var(--space-9);

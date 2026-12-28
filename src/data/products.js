@@ -25,12 +25,12 @@ export const products = [
   { id: 'shower-ball', name: '샤워볼', category: '욕실', price: 1000, salePrice: null, stock: 20, image: 'shower-ball.png', desc: '조금만 써도 거품이 풍성한 샤워볼이에요.', isNew: false, best: false },
   { id: 'towel', name: '극세사 수건', category: '욕실', price: 3000, salePrice: 2000, stock: 14, image: 'towel.png', desc: '물기를 빠르게 흡수하고 금방 마르는 극세사 수건이에요.', isNew: false, best: true },
   { id: 'bath-mat', name: '규조토 발매트', category: '욕실', price: 5000, salePrice: null, stock: 0, image: 'bath-mat.png', desc: '젖은 발을 올리면 물기가 금세 사라지는 발매트예요.', isNew: false, best: false },
-  { id: 'dispenser', name: '디스펜서 용기', category: '욕실', price: 2000, salePrice: null, stock: 9, image: 'dispenser.png', desc: '샴푸·주방세제를 옮겨 담아 깔끔하게 쓰는 용기예요.', isNew: false, best: false },
+  { id: 'dispenser', name: '디스펜서 용기', category: '욕실', price: 2000, salePrice: null, stock: 9, image: 'dispenser.png', desc: '샴푸·주방세제를 옮겨 담아 깔끔하게 쓰는 용기예요.', isNew: true, best: false },
   { id: 'non-slip-mat', name: '미끄럼방지 매트', category: '욕실', price: 3000, salePrice: null, stock: 3, image: 'non-slip-mat.png', desc: '욕실 바닥에 깔아 미끄러지지 않게 잡아 줘요.', isNew: false, best: false },
 
   // 문구
   { id: 'spring-note', name: '스프링 노트', category: '문구', price: 1000, salePrice: null, stock: 28, image: 'spring-note.png', desc: '가계부·할 일 메모에 딱 좋은 얇은 스프링 노트예요.', isNew: false, best: false },
-  { id: 'gel-pen', name: '젤펜 3색', category: '문구', price: 2000, salePrice: null, stock: 22, image: 'gel-pen.png', desc: '검정·파랑·빨강 3색이 부드럽게 써지는 젤펜이에요.', isNew: false, best: false },
+  { id: 'gel-pen', name: '젤펜 3색', category: '문구', price: 2000, salePrice: null, stock: 22, image: 'gel-pen.png', desc: '검정·파랑·빨강 3색이 부드럽게 써지는 젤펜이에요.', isNew: false, best: true },
   { id: 'sticky-notes', name: '점착 메모지 세트', category: '문구', price: 1000, salePrice: null, stock: 18, image: 'sticky-notes.png', desc: '냉장고·모니터에 붙여 두는 메모지 세트예요.', isNew: false, best: false },
   { id: 'desk-calendar', name: '탁상 달력', category: '문구', price: 3000, salePrice: 2000, stock: 6, image: 'desk-calendar.png', desc: '월세·공과금 날짜를 한눈에 챙기는 탁상 달력이에요.', isNew: false, best: false },
   { id: 'pencil-holder', name: '연필꽂이', category: '문구', price: 2000, salePrice: null, stock: 13, image: 'pencil-holder.png', desc: '책상 위 펜과 가위를 한곳에 세워 두는 연필꽂이예요.', isNew: false, best: false },

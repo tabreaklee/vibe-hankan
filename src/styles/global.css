@@ -25,7 +25,7 @@ body {
 .section__title {
   margin: 0 0 var(--space-5);
   font-family: var(--font-title);
-  font-size: var(--font-size-xl);
+  font-size: var(--font-size-section);
   font-weight: 400; /* Gowun Dodum 은 굵기가 하나뿐 */
   color: var(--color-text);
 }
@@ -33,6 +33,5 @@ body {
 @media (min-width: 768px) {
   .section__title {
     margin-bottom: var(--space-6);
-    font-size: var(--font-size-2xl);
   }
 }

@@ -36,8 +36,17 @@
 }
 
 @media (min-width: 768px) {
+  /* 넓은 화면: 정한 너비 안에서 같은 간격으로 놓고 가운데로 모은다 */
   .category__list {
-    gap: var(--space-5);
+    display: flex;
+    justify-content: space-between;
+    gap: 0;
+    max-width: var(--category-width);
+    margin: 0 auto;
+  }
+
+  .category__list li {
+    width: calc(var(--space-10) + var(--space-5));
   }
 
   .category__btn img {

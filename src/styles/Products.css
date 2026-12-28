@@ -1,7 +1,22 @@
 /* 상품 목록 화면 - 색·글꼴·간격은 theme.css 변수만 쓴다.
    화면 틀과 제목은 global.css 의 .section, .section__title 을 쓴다. */
 .products {
+  padding-top: var(--space-5); /* 첫 상품이 빨리 보이게 메인 섹션보다 좁게 */
   padding-bottom: var(--section-gap);
+}
+
+.products .section__title {
+  margin-bottom: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .products {
+    padding-top: var(--space-7);
+  }
+
+  .products .section__title {
+    margin-bottom: var(--space-4);
+  }
 }
 
 /* 검색창과 가격대: 휴대폰은 위아래, 넓은 화면은 옆으로 */
