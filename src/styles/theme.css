@@ -9,7 +9,7 @@
   --color-accent: #3e7c59; /* 강조: 1,000원 코너, 숫자 배지 */
 
   /* 색 - 시안에 맞춰 만든 보조 값 */
-  --color-primary-dark: #9a3f33; /* 주 색 버튼에 마우스를 올렸을 때 */
+  --color-primary-dark: #9a3f33; /* 주 색 버튼에 마우스를 올렸을 때, 보조 색 바탕 위의 작은 글자 */
   --color-sub-light: #f8f7ed; /* 아주 연한 보조 색: 이용 안내 바탕 */
   --color-footer-bg: #2c2623; /* footer 어두운 바탕 (글자 색과 같은 값) */
   --color-footer-line: rgba(255, 255, 255, 0.2); /* 어두운 바탕 위 얇은 선 */
@@ -20,8 +20,9 @@
   --color-hero-overlay: rgba(44, 38, 35, 0.55); /* hero 사진 위 어두운 막: 흰 글자가 잘 읽히게 (글자 색 #2c2623 기반) */
   --color-hero-control: rgba(255, 255, 255, 0.85); /* hero prev/next 버튼 바탕 */
   --color-overlay: rgba(44, 38, 35, 0.4); /* 휴대폰 메뉴 뒤 어두운 막 (글자 색 #2c2623 기반) */
-  --shadow-soft: 0 2px 8px rgba(44, 38, 35, 0.08); /* 스크롤 시 header 아래 옅은 그림자 */
-  --shadow-drawer: -4px 0 16px rgba(44, 38, 35, 0.12); /* 휴대폰 메뉴 왼쪽 그림자 */
+  /* 번지는 그림자 대신 1px 얇은 선으로 구분한다 */
+  --shadow-soft: 0 0 0 1px var(--color-line); /* 스크롤 시 header, 상세 modal 의 X 버튼 */
+  --shadow-drawer: 0 0 0 1px var(--color-line); /* 휴대폰 메뉴, 상세 modal */
 
   /* 글꼴 (Google Fonts) */
   --font-title: 'Gowun Dodum', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
@@ -51,7 +52,7 @@
   --space-10: 80px;
 
   /* 모서리·너비 */
-  --radius-md: 12px;
+  --radius-md: 8px;
   --radius-full: 999px;
   --container-width: 1200px; /* 안쪽 내용의 최대 너비 (좌우 여백 포함) */
   --drawer-width: 280px; /* 휴대폰 메뉴 너비 */

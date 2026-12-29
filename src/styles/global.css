@@ -70,3 +70,9 @@ body {
 .section__more:hover {
   color: var(--color-primary);
 }
+
+/* 보조 색 바탕 위의 작은 글자는 더 진한 주 색으로 (주 색은 대비가 4.5 보다 낮다) */
+.section--sub .section__more:hover,
+.section--sub .product-card__rate {
+  color: var(--color-primary-dark);
+}

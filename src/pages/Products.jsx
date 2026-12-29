@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { flushSync } from 'react-dom'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import PillLinks from '../components/PillLinks.jsx'
 import ProductGrid from '../components/ProductGrid.jsx'
@@ -7,6 +8,8 @@ import SortSelect from '../components/SortSelect.jsx'
 import { findPrice, findTab, priceFilters, productTabs, productsUrl } from '../data/productTabs.js'
 import { sellingPrice, sortProducts } from '../data/productSort.js'
 import '../styles/Products.css'
+
+const PAGE_SIZE = 12 // 처음에 보여 주는 개수이자, '더보기'를 누를 때마다 늘어나는 개수
 
 // 상품 목록 화면 (#/products)
 // 고른 tab 과 가격대는 주소(?tab=storage&price=1000)에서 읽으므로 새로고침해도 그대로다.
@@ -27,6 +30,21 @@ function Products() {
       item.name.toLowerCase().includes(keyword.toLowerCase()) &&
       (price.price === null || sellingPrice(item) === price.price),
   )
+
+  // 보여 줄 개수. 조건(tab, 가격대, 검색어)이 바뀌면 다시 12개부터 보여 준다. (정렬은 그대로)
+  const condition = `${tab.id}/${price.id}/${keyword}`
+  const [lastCondition, setLastCondition] = useState(condition)
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
+  if (condition !== lastCondition) {
+    setLastCondition(condition)
+    setVisibleCount(PAGE_SIZE)
+  }
+
+  // 더보기: 12개 더 보여 주고, 새로 나온 첫 상품에 초점을 둔다. (버튼이 사라져도 키보드로 이어서 볼 수 있게)
+  const showMore = () => {
+    flushSync(() => setVisibleCount(visibleCount + PAGE_SIZE))
+    document.querySelectorAll('.products .product-card')[visibleCount]?.focus({ preventScroll: true })
+  }
 
   // tab 을 바꾸면 가격대는 그대로, 가격대를 바꾸면 tab 은 그대로 둔다.
   const tabLinks = productTabs.map(({ id, name }) => ({
@@ -69,8 +87,16 @@ function Products() {
         <SortSelect value={sortId} onChange={setSortId} />
       </div>
       {found.length > 0 ? (
-        // key: tab 이 바뀌면 열려 있던 상세 modal 도 닫힌다.
-        <ProductGrid key={tab.id} products={sortProducts(found, sortId)} />
+        <>
+          {/* key: tab 이 바뀌면 열려 있던 상세 modal 도 닫힌다. */}
+          <ProductGrid key={tab.id} products={sortProducts(found, sortId).slice(0, visibleCount)} />
+          {/* 다 보이면 버튼은 사라진다 */}
+          {found.length > visibleCount && (
+            <button type="button" className="products__more" onClick={showMore}>
+              더보기({visibleCount}/{found.length})
+            </button>
+          )}
+        </>
       ) : (
         <div className="products__empty">
           <p className="products__empty-text">{emptyText}</p>

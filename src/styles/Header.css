@@ -9,7 +9,7 @@
   transition: box-shadow var(--duration);
 }
 
-/* 스크롤을 내리면 아래쪽에 옅은 그림자 */
+/* 스크롤을 내리면 아래쪽 선이 조금 더 또렷해진다 */
 .header--scrolled {
   box-shadow: var(--shadow-soft);
 }
@@ -45,7 +45,10 @@
   display: none;
 }
 
-.header__util-list {
+.header .header__util-list {
+  /* 위의 .header ul 이 지운 가운데 정렬과 좌우 여백을 되살려 아래 아이콘과 끝을 맞춘다 */
+  margin: 0 auto;
+  padding: 0 var(--page-padding);
   display: flex;
   justify-content: flex-end;
   align-items: center;
