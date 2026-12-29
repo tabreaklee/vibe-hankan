@@ -57,3 +57,49 @@
     font-size: var(--font-size-md);
   }
 }
+
+/* 가격대 버튼: 휴대폰은 2개씩 2줄, 넓은 화면은 4개를 한 줄로 */
+.category__prices {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2);
+  max-width: var(--category-width);
+  margin: var(--space-5) auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.category__price {
+  display: block;
+  padding: var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-full);
+  background: var(--color-white);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.category__price:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.category__price:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  .category__prices {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+
+  .category__price {
+    font-size: var(--font-size-md);
+  }
+}

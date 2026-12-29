@@ -79,7 +79,7 @@
   justify-content: space-between;
 }
 
-.header__logo {
+.header .header__logo {
   display: flex;
   align-items: center;
   height: var(--space-8);
@@ -213,7 +213,7 @@
     flex-wrap: nowrap;
   }
 
-  .header__logo {
+  .header .header__logo {
     height: auto;
     font-size: var(--font-size-2xl);
   }
