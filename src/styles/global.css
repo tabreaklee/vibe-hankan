@@ -6,6 +6,7 @@
 body {
   margin: 0;
   font-family: var(--font-body);
+  line-height: var(--line-body);
   color: var(--color-text);
   background: var(--color-bg);
   /* 한글이 낱말 가운데서 줄바꿈되지 않게 (너무 긴 낱말은 끊어서 넘치지 않게) */
@@ -47,6 +48,7 @@ body {
   margin: 0 0 var(--space-5);
   font-family: var(--font-title);
   font-size: var(--font-size-section);
+  line-height: var(--line-title);
   font-weight: 400; /* Gowun Dodum 은 굵기가 하나뿐 */
   color: var(--color-text);
 }
@@ -69,6 +71,11 @@ body {
 
 .section__more:hover {
   color: var(--color-primary);
+}
+
+.section__more:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 /* 보조 색 바탕 위의 작은 글자는 더 진한 주 색으로 (주 색은 대비가 4.5 보다 낮다) */

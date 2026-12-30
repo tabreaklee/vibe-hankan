@@ -1,6 +1,6 @@
 /* 정렬 선택 상자 - 색·글꼴·간격은 theme.css 변수만 쓴다. */
 .sort-select {
-  height: var(--space-7);
+  height: var(--tap-size);
   padding: 0 var(--space-2);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-md);

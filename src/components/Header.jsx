@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { utilMenu, categoryMenu, iconMenu } from '../data/gnb.js'
 import { currentCategory, DEAL_MENU, productsPath } from '../data/productTabs.js'
 import { SEARCH_ID, scrollToCustomerCenter } from '../data/sections.js'
+import { useCartCount } from '../data/cart.js'
 import { useWishIds } from '../data/wishlist.js'
 import MobileMenu from './MobileMenu.jsx'
 import '../styles/Header.css'
@@ -24,13 +25,13 @@ function Header() {
   const { pathname, search } = useLocation()
   const category = currentCategory(pathname, search) // 지금 보고 있는 카테고리 메뉴
   const wishCount = useWishIds().length // 찜한 상품 개수
+  const cartCount = useCartCount() // 장바구니에 담은 수량
   const [isScrolled, setIsScrolled] = useState(false) // 스크롤을 내렸는지 (그림자)
   const [isMenuOpen, setIsMenuOpen] = useState(false) // 휴대폰 메뉴가 열렸는지
 
-  // 찜 아이콘의 숫자는 실제로 찜한 개수로 바꾼다.
-  const icons = iconMenu.map((item) =>
-    item.label === '찜' ? { ...item, count: wishCount } : item,
-  )
+  // 찜·장바구니 아이콘의 숫자는 실제로 찜한 개수와 담은 수량으로 바꾼다.
+  const counts = { 찜: wishCount, 장바구니: cartCount }
+  const icons = iconMenu.map((item) => ({ ...item, count: counts[item.label] }))
 
   // 스크롤을 조금이라도 내리면 header 아래에 그림자를 넣는다.
   useEffect(() => {

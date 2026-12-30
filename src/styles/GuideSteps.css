@@ -39,6 +39,7 @@
   margin: var(--space-1) 0 var(--space-2);
   font-family: var(--font-title);
   font-size: var(--font-size-lg);
+  line-height: var(--line-title);
   font-weight: 400;
   color: var(--color-text);
 }
@@ -46,7 +47,7 @@
 .guide__step-desc {
   margin: 0;
   font-size: var(--font-size-sm);
-  line-height: 1.6;
+  line-height: var(--line-body);
   color: var(--color-text-sub);
 }
 

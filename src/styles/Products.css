@@ -2,11 +2,7 @@
    화면 틀과 제목은 global.css 의 .section, .section__title 을 쓴다. */
 .products {
   padding-top: var(--space-5); /* 첫 상품이 빨리 보이게 메인 섹션보다 좁게 */
-  padding-bottom: var(--space-8);
-}
-
-.products .section__title {
-  margin-bottom: var(--space-3);
+  padding-bottom: var(--space-7);
 }
 
 @media (min-width: 768px) {
@@ -14,9 +10,12 @@
     padding-top: var(--space-7);
     padding-bottom: var(--space-10);
   }
+}
 
-  .products .section__title {
-    margin-bottom: var(--space-4);
+/* 태블릿: 상품 card 3칸 (메인은 상품이 4개라 4칸 그대로) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .products .product-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
@@ -67,6 +66,7 @@
 
 .products__clear {
   margin-top: var(--space-4);
+  min-height: var(--tap-size);
   padding: var(--space-2) var(--space-5);
   border: 0;
   border-radius: var(--radius-full);
@@ -90,8 +90,8 @@
 .products__more {
   display: block;
   width: 100%;
-  margin: var(--space-6) auto 0;
-  padding: var(--space-3) var(--space-7);
+  margin: var(--space-7) auto 0;
+  padding: var(--space-3) var(--space-5);
   border: 1px solid var(--color-primary);
   border-radius: var(--radius-full);
   background: var(--color-white);

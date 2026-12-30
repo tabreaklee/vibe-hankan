@@ -53,11 +53,11 @@
   justify-content: flex-end;
   align-items: center;
   gap: var(--space-3);
-  height: var(--space-6);
+  height: var(--space-7);
 }
 
 .header .header__util-btn {
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
   color: var(--color-text-sub);
 }
 
@@ -82,9 +82,9 @@
 .header .header__logo {
   display: flex;
   align-items: center;
-  height: var(--space-8);
+  height: var(--header-height);
   font-family: var(--font-title);
-  font-size: var(--font-size-xl);
+  font-size: var(--font-size-section);
   color: var(--color-primary);
 }
 
@@ -104,7 +104,7 @@
 
 .header .header__cat-list {
   display: flex;
-  gap: var(--space-6); /* 메뉴 사이 32px */
+  gap: var(--space-5); /* 메뉴 사이 24px */
   /* 마지막 메뉴가 흐린 부분에 가리지 않고 끝까지 밀려 나오게 */
   padding-right: var(--space-7);
   overflow-x: auto;
@@ -157,8 +157,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: var(--space-7);
-  height: var(--space-7);
+  width: var(--tap-size);
+  height: var(--tap-size);
   border-radius: var(--radius-full);
 }
 
@@ -176,10 +176,30 @@
   border-radius: var(--radius-full);
   background: var(--color-accent);
   color: var(--color-white);
-  font-size: var(--font-size-2xs);
+  font-size: var(--font-size-xs);
   font-weight: 700;
   line-height: var(--space-4);
   text-align: center;
+}
+
+/* 아주 좁은 휴대폰(320px 등): 로고와 아이콘이 한 줄에 들어가게 아이콘을 붙인다 */
+@media (max-width: 359px) {
+  .header .header__icons {
+    gap: 0;
+    margin-right: calc(var(--space-3) * -1);
+  }
+}
+
+/* 키보드 초점 */
+.header a:focus-visible,
+.header button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* 옆으로 밀리는 칸 안이라 테두리가 잘리지 않게 안쪽에 그린다 */
+.header .header__cat:focus-visible {
+  outline-offset: -2px;
 }
 
 /* 햄버거 버튼: 휴대폰에서만 보인다 */
@@ -191,7 +211,7 @@
 @media (min-width: 768px) {
   .header {
     /* 스크롤하면 1줄(유틸 메뉴)은 위로 올라가 숨고 메인 줄만 남는다 */
-    top: calc(var(--space-6) * -1);
+    top: calc(var(--space-7) * -1);
   }
 
   .header__util {
@@ -215,7 +235,6 @@
 
   .header .header__logo {
     height: auto;
-    font-size: var(--font-size-2xl);
   }
 
   .header__cats {

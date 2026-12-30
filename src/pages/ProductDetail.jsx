@@ -1,0 +1,130 @@
+import { useState } from 'react'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
+import NotFound from './NotFound.jsx'
+import ProductGrid from '../components/ProductGrid.jsx'
+import QuantityStepper from '../components/QuantityStepper.jsx'
+import { addToCart, useCart } from '../data/cart.js'
+import { discountPercent, won } from '../data/price.js'
+import { products } from '../data/products.js'
+import { productsPath } from '../data/productTabs.js'
+import '../styles/ProductDetail.css'
+
+// 배포 주소(base: /vibe-hankan/)에서도 이미지가 보이도록 BASE_URL 을 붙인다.
+const imagePath = (file) => `${import.meta.env.BASE_URL}images/products/${file}`
+
+const MAX_RELATED = 4 // 같은 카테고리 상품은 최대 4개
+
+// 상품 상세 화면 (#/products/상품 id)
+// 다른 상품으로 바뀌면 key 가 달라져 수량과 안내 문구가 처음으로 돌아간다.
+function ProductDetail() {
+  const { id } = useParams()
+  const product = products.find((item) => item.id === id)
+  if (!product) return <NotFound />
+  return <Detail key={product.id} product={product} />
+}
+
+function Detail({ product }) {
+  const navigate = useNavigate()
+  const listSteps = useLocation().state?.listSteps // 상품 목록까지 '뒤로' 몇 번인지
+  const inCart = useCart()[product.id] ?? 0
+  const [quantity, setQuantity] = useState(1)
+  const [message, setMessage] = useState('')
+
+  const soldOut = product.stock === 0
+  const discountRate = discountPercent(product)
+  const related = products
+    .filter((item) => item.category === product.category && item.id !== product.id)
+    .slice(0, MAX_RELATED)
+
+  // 목록에서 왔으면 보던 목록(가격대·검색어 그대로)으로, 아니면 이 상품의 카테고리 목록으로 간다.
+  const goToList = () => {
+    if (listSteps) navigate(-listSteps)
+    else navigate(productsPath(product.category))
+  }
+
+  const changeQuantity = (next) => {
+    setQuantity(next)
+    setMessage('')
+  }
+
+  const handleAdd = () => {
+    setMessage(
+      addToCart(product, quantity)
+        ? `${quantity}개를 장바구니에 담았습니다.`
+        : `재고가 ${product.stock}개이고, 이미 ${inCart}개를 담았습니다.`,
+    )
+  }
+
+  return (
+    <main className="section product-detail">
+      <button type="button" className="product-detail__back" onClick={goToList}>
+        목록으로
+      </button>
+
+      <div className="product-detail__thumb">
+        <img src={imagePath(product.image)} alt={product.name} width="800" height="800" />
+        {soldOut && <span className="product-detail__soldout">품절</span>}
+      </div>
+
+      <div className="product-detail__info">
+        {(product.isNew || product.best) && (
+          <p className="product-detail__badges">
+            {product.isNew && <span className="product-detail__badge product-detail__badge--new">NEW</span>}
+            {product.best && <span className="product-detail__badge product-detail__badge--best">BEST</span>}
+          </p>
+        )}
+        <p className="product-detail__category">{product.category}</p>
+        <h1 className="product-detail__name">{product.name}</h1>
+        <p className="product-detail__price">
+          {discountRate > 0 ? (
+            <>
+              <del className="product-detail__price-old">
+                <span className="product-detail__sr">정가 </span>
+                {won(product.price)}
+              </del>
+              <strong className="product-detail__price-now">
+                <span className="product-detail__sr">할인가 </span>
+                {won(product.salePrice)}
+              </strong>
+              <span className="product-detail__rate">
+                <span className="product-detail__sr">할인율 </span>
+                {discountRate}%
+              </span>
+            </>
+          ) : (
+            <strong className="product-detail__price-now">{won(product.price)}</strong>
+          )}
+        </p>
+        <p className="product-detail__desc">{product.desc}</p>
+
+        {/* 수량: 1개부터 재고까지 */}
+        {!soldOut && (
+          <div className="product-detail__quantity">
+            <span>수량</span>
+            <QuantityStepper label="수량" value={quantity} max={product.stock} onChange={changeQuantity} />
+            <span className="product-detail__stock">재고 {product.stock}개</span>
+          </div>
+        )}
+      </div>
+
+      {/* 휴대폰에서는 화면 아래에 붙어 있고, 넓은 화면에서는 상품 정보 아래에 놓인다 */}
+      <div className="product-detail__buy">
+        <p className="product-detail__message" role="status">
+          {message}
+        </p>
+        <button type="button" className="product-detail__add" disabled={soldOut} onClick={handleAdd}>
+          {soldOut ? '품절' : '장바구니 담기'}
+        </button>
+      </div>
+
+      <section className="product-detail__related" aria-labelledby="related-title">
+        <h2 id="related-title" className="section__title">
+          같은 카테고리 상품
+        </h2>
+        <ProductGrid products={related} listSteps={listSteps ? listSteps + 1 : undefined} />
+      </section>
+    </main>
+  )
+}
+
+export default ProductDetail

@@ -13,7 +13,7 @@
 .footer__cols {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-6);
+  gap: var(--space-7);
 }
 
 .footer__col p {
@@ -48,7 +48,7 @@
 
 .footer__text {
   font-size: var(--font-size-sm);
-  line-height: 1.7;
+  line-height: var(--line-body);
   color: var(--color-sub);
 }
 
@@ -61,7 +61,7 @@
 .footer__bottom {
   display: flex;
   justify-content: flex-end;
-  margin-top: var(--space-6);
+  margin-top: var(--space-7);
   padding-top: var(--space-4);
   border-top: 1px solid var(--color-footer-line);
 }
@@ -71,7 +71,7 @@
   border: 0;
   background: none;
   font: inherit;
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
   color: var(--color-sub);
   text-decoration: underline;
   cursor: pointer;
@@ -81,12 +81,14 @@
   color: var(--color-white);
 }
 
+/* 키보드 초점: 어두운 바탕이라 주 색 대신 흰색 */
+.footer__admin:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 2px;
+}
+
 /* 넓은 화면: 가로 3단 */
 @media (min-width: 768px) {
-  .footer__inner {
-    padding: var(--space-8) var(--page-padding) var(--space-5);
-  }
-
   .footer__cols {
     grid-template-columns: repeat(3, 1fr);
     gap: var(--space-5);

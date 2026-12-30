@@ -20,10 +20,10 @@ export const categoryMenu = [
   '1,000원 코너',
 ]
 
-// count 가 있는 아이콘은 옆에 작은 숫자를 보여 준다. (찜은 Header 가 찜한 개수로 바꾼다. 장바구니는 지금은 가상 값 0)
+// 찜·장바구니 아이콘 옆의 숫자는 Header 가 실제 개수로 넣는다.
 // to: 이동할 화면 주소. 없는 아이콘(검색)은 상품 목록 화면의 검색창으로 간다.
 export const iconMenu = [
   { label: '검색', icon: 'icon-search.svg' },
-  { label: '찜', icon: 'icon-heart.svg', count: 0, to: '/mypage' },
-  { label: '장바구니', icon: 'icon-cart.svg', count: 0, to: '/cart' },
+  { label: '찜', icon: 'icon-heart.svg', to: '/mypage' },
+  { label: '장바구니', icon: 'icon-cart.svg', to: '/cart' },
 ]

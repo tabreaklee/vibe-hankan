@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import PillLinks from '../components/PillLinks.jsx'
 import ProductGrid from '../components/ProductGrid.jsx'
 import SearchBox from '../components/SearchBox.jsx'
@@ -11,6 +11,9 @@ import '../styles/Products.css'
 
 const PAGE_SIZE = 12 // 처음에 보여 주는 개수이자, '더보기'를 누를 때마다 늘어나는 개수
 
+// 주소 기록마다 기억한 검색어·정렬·보여 준 개수. 상세 화면에서 '뒤로' 오면 되살린다. (새로고침하면 비워진다)
+const savedLists = new Map()
+
 // 상품 목록 화면 (#/products)
 // 고른 tab 과 가격대는 주소(?tab=storage&price=1000)에서 읽으므로 새로고침해도 그대로다.
 function Products() {
@@ -18,9 +21,11 @@ function Products() {
   const navigate = useNavigate()
   const tab = findTab(searchParams.get('tab'))
   const price = findPrice(searchParams.get('price'))
+  const { key } = useLocation()
+  const [saved] = useState(() => savedLists.get(key))
   // 검색어와 고른 정렬. tab 을 바꿔도 이 화면에 있는 동안은 유지된다.
-  const [sortId, setSortId] = useState('default')
-  const [query, setQuery] = useState('')
+  const [sortId, setSortId] = useState(saved?.sortId ?? 'default')
+  const [query, setQuery] = useState(saved?.query ?? '')
 
   // tab 의 상품 중 상품명에 검색어가 들어 있고(앞뒤 빈칸과 영문 대소문자는 구분하지 않는다)
   // 고른 가격대인 것만 (할인가가 있으면 할인가 기준)
@@ -34,11 +39,15 @@ function Products() {
   // 보여 줄 개수. 조건(tab, 가격대, 검색어)이 바뀌면 다시 12개부터 보여 준다. (정렬은 그대로)
   const condition = `${tab.id}/${price.id}/${keyword}`
   const [lastCondition, setLastCondition] = useState(condition)
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
+  const [visibleCount, setVisibleCount] = useState(saved?.visibleCount ?? PAGE_SIZE)
   if (condition !== lastCondition) {
     setLastCondition(condition)
     setVisibleCount(PAGE_SIZE)
   }
+
+  useEffect(() => {
+    savedLists.set(key, { query, sortId, visibleCount })
+  }, [key, query, sortId, visibleCount])
 
   // 더보기: 12개 더 보여 주고, 새로 나온 첫 상품에 초점을 둔다. (버튼이 사라져도 키보드로 이어서 볼 수 있게)
   const showMore = () => {
@@ -88,8 +97,7 @@ function Products() {
       </div>
       {found.length > 0 ? (
         <>
-          {/* key: tab 이 바뀌면 열려 있던 상세 modal 도 닫힌다. */}
-          <ProductGrid key={tab.id} products={sortProducts(found, sortId).slice(0, visibleCount)} />
+          <ProductGrid products={sortProducts(found, sortId).slice(0, visibleCount)} listSteps={1} />
           {/* 다 보이면 버튼은 사라진다 */}
           {found.length > visibleCount && (
             <button type="button" className="products__more" onClick={showMore}>

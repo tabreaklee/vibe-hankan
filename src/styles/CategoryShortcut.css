@@ -96,7 +96,7 @@
   .category__prices {
     grid-template-columns: repeat(4, 1fr);
     gap: var(--space-3);
-    margin-top: var(--space-6);
+    margin-top: var(--space-7);
   }
 
   .category__price {

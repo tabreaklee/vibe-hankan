@@ -2,7 +2,7 @@
 .hero {
   position: relative;
   overflow: hidden;
-  background: var(--color-hero-bg); /* 배경 사진이 뜨기 전 자리 */
+  background: var(--color-sub-light); /* 배경 사진이 뜨기 전 자리 */
   touch-action: pan-y; /* 위아래 스크롤은 그대로, 옆으로 미는 것만 슬라이드가 받는다 */
 }
 
@@ -49,7 +49,7 @@
   width: 100%;
   max-width: var(--container-width);
   margin: 0 auto;
-  padding: var(--space-8) var(--page-padding) var(--space-9);
+  padding: var(--space-10) var(--page-padding);
 }
 
 .hero__title {
@@ -57,7 +57,7 @@
   font-family: var(--font-title);
   font-size: var(--font-size-2xl);
   font-weight: 400; /* Gowun Dodum 은 굵기가 하나뿐이라 400 으로 둔다 */
-  line-height: 1.25;
+  line-height: var(--line-hero);
   color: var(--color-white);
 }
 
@@ -65,7 +65,7 @@
   max-width: var(--text-width);
   margin: var(--space-3) 0 var(--space-5);
   font-size: var(--font-size-md);
-  line-height: 1.6;
+  line-height: var(--line-body);
   color: var(--color-white);
 }
 
@@ -93,8 +93,8 @@
   position: absolute;
   top: 50%;
   z-index: 2;
-  width: 44px;
-  height: 44px;
+  width: var(--tap-size);
+  height: var(--tap-size);
   padding: 0;
   border: 0;
   border-radius: var(--radius-full);
@@ -149,7 +149,7 @@
 .hero__dot {
   display: flex;
   align-items: center;
-  height: 44px;
+  height: var(--tap-size);
   padding: 0 var(--space-2);
   border: 0;
   background: none;
@@ -169,6 +169,14 @@
   background: var(--color-primary);
 }
 
+/* 키보드 초점: 어두운 사진 위라 주 색 대신 흰색 */
+.hero__btn:focus-visible,
+.hero__arrow:focus-visible,
+.hero__dot:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 2px;
+}
+
 @media (min-width: 768px) {
   .hero__arrow {
     display: block;
@@ -180,7 +188,7 @@
       var(--page-padding),
       calc(var(--space-10) - max(0px, (100% - var(--container-width)) / 2))
     );
-    padding: calc(var(--space-10) + var(--space-4)) var(--hero-side);
+    padding: var(--space-10) var(--hero-side);
   }
 
   .hero__title {
@@ -189,7 +197,6 @@
 
   .hero__desc {
     max-width: none;
-    font-size: var(--font-size-lg);
   }
 }
 

@@ -1,0 +1,41 @@
+/* 수량 − / + - 색·글꼴·간격은 theme.css 변수만 쓴다. */
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.quantity__step {
+  width: var(--tap-size);
+  height: var(--tap-size);
+  padding: 0;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-full);
+  background: var(--color-white);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.quantity__step:hover:enabled {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.quantity__step:disabled {
+  background: var(--color-line);
+  color: var(--color-text-sub);
+  cursor: default;
+}
+
+.quantity__step:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.quantity__count {
+  min-width: var(--space-5); /* 숫자가 두 자리가 되어도 + 버튼이 움직이지 않게 */
+  font-weight: 700;
+  text-align: center;
+}

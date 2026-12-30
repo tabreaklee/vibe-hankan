@@ -1,18 +1,12 @@
 /* 상품 card - 분위기: 빠르다 / 가볍다 / 알뜰하다 (색·글꼴·간격은 theme.css 변수 사용)
-   card 는 버튼이라 누르면 상세 modal 이 열린다. 버튼 기본 모양은 지운다. */
+   card 는 링크라 누르면 상품 상세 화면으로 간다. */
 .product-card {
   display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
   color: inherit;
-  text-align: left;
-  cursor: pointer;
+  text-decoration: none;
 }
 
-/* card 버튼과 찜 버튼을 겹쳐 놓는 틀 */
+/* card 링크와 찜 버튼을 겹쳐 놓는 틀 */
 .product-card-wrap {
   position: relative;
 }
@@ -72,7 +66,8 @@
 
 .product-card__price {
   margin: 0;
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-lg);
+  line-height: var(--line-title);
   font-weight: 800;
   color: var(--color-text);
 }
@@ -111,9 +106,5 @@
 @media (min-width: 768px) {
   .product-card__name {
     font-size: var(--font-size-md);
-  }
-
-  .product-card__price {
-    font-size: var(--font-size-lg);
   }
 }

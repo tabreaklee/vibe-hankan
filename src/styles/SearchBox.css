@@ -15,8 +15,8 @@
 .search-box__input {
   display: block;
   width: 100%;
-  height: var(--space-7);
-  padding: 0 var(--space-7) 0 var(--space-4); /* 오른쪽은 X 버튼 자리 */
+  height: var(--tap-size);
+  padding: 0 var(--tap-size) 0 var(--space-4); /* 오른쪽은 X 버튼 자리 */
   border: 1px solid var(--color-line);
   border-radius: var(--radius-full);
   background: var(--color-white);
@@ -53,8 +53,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: var(--space-7);
-  height: var(--space-7);
+  width: var(--tap-size);
+  height: var(--tap-size);
   padding: 0;
   border: 0;
   border-radius: var(--radius-full);
