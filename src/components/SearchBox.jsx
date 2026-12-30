@@ -23,7 +23,7 @@ function SearchBox({ value, onChange }) {
         type="search"
         className="search-box__input"
         aria-label="상품명 검색"
-        placeholder="상품명을 입력하세요"
+        placeholder="상품명으로 찾습니다"
         autoComplete="off"
         enterKeyHint="search"
         value={value}

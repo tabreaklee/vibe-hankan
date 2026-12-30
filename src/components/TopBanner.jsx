@@ -35,7 +35,7 @@ function TopBanner() {
     <aside className="top-banner" aria-label="혜택 안내">
       <div className="top-banner__inner">
         <p className="top-banner__text">
-          <span className="top-banner__move">첫 주문 배송비 무료</span>
+          <span className="top-banner__move">첫 주문은 배송비가 무료입니다</span>
         </p>
         <button
           type="button"

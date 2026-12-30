@@ -7,7 +7,7 @@ import '../styles/HeroBanner.css'
 // 배포 주소(base: /vibe-hankan/)에서도 이미지가 보이도록 BASE_URL 을 붙인다.
 const imagePath = (file) => `${import.meta.env.BASE_URL}images/hero/${file}`
 
-const AUTOPLAY_DELAY = 4000 // 다음 장으로 넘어가는 시간(4초)
+const AUTOPLAY_DELAY = 7000 // 다음 장으로 넘어가는 시간(7초)
 const SWIPE_DISTANCE = 50 // 이만큼(px) 이상 밀어야 넘어간다
 
 // 컴퓨터·휴대폰 설정의 '움직임 줄이기'가 켜져 있는지 확인한다. (설정을 바꾸면 바로 반영)
@@ -37,8 +37,8 @@ function HeroBanner() {
   const goPrev = () => goTo(current - 1)
   const goNext = () => goTo(current + 1)
 
-  // 4초마다 다음 장으로 넘긴다. 마우스를 올렸거나 '움직임 줄이기'가 켜져 있으면 멈춘다.
-  // current 가 바뀔 때마다 타이머를 새로 시작하므로, 버튼으로 넘겨도 4초를 다시 센다.
+  // 7초마다 다음 장으로 넘긴다. 마우스를 올렸거나 '움직임 줄이기'가 켜져 있으면 멈춘다.
+  // current 가 바뀔 때마다 타이머를 새로 시작하므로, 버튼으로 넘겨도 7초를 다시 센다.
   useEffect(() => {
     if (paused || reducedMotion) return undefined
     const timer = setTimeout(() => {

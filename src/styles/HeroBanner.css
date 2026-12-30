@@ -1,4 +1,4 @@
-/* hero slider - 분위기: 가볍다 / 깔끔하다 / 알뜰하다 (색·글꼴·간격은 theme.css 변수 사용) */
+/* hero slider - 분위기: 빠르다 / 가볍다 / 알뜰하다 (색·글꼴·간격은 theme.css 변수 사용) */
 .hero {
   position: relative;
   overflow: hidden;
@@ -139,24 +139,32 @@
 .hero__dots {
   position: absolute;
   left: 50%;
-  bottom: var(--space-4);
+  bottom: 0;
   z-index: 2;
   display: flex;
-  gap: var(--space-2);
   transform: translateX(-50%);
 }
 
+/* 버튼은 점보다 크게(높이 44px) 만들어 손가락으로 누르기 쉽게 한다. 눈에 보이는 점은 ::before */
 .hero__dot {
-  width: 10px;
-  height: 10px;
-  padding: 0;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 var(--space-2);
   border: 0;
-  border-radius: var(--radius-full);
-  background: var(--color-hero-control);
+  background: none;
   cursor: pointer;
 }
 
-.hero__dot.is-active {
+.hero__dot::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-hero-control);
+}
+
+.hero__dot.is-active::before {
   width: 24px;
   background: var(--color-primary);
 }

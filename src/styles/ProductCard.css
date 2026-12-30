@@ -1,4 +1,4 @@
-/* 상품 card - 분위기: 가볍다 / 깔끔하다 / 알뜰하다 (색·글꼴·간격은 theme.css 변수 사용)
+/* 상품 card - 분위기: 빠르다 / 가볍다 / 알뜰하다 (색·글꼴·간격은 theme.css 변수 사용)
    card 는 버튼이라 누르면 상세 modal 이 열린다. 버튼 기본 모양은 지운다. */
 .product-card {
   display: block;
@@ -79,14 +79,14 @@
 
 /* 할인 중일 때 줄 그은 정가 (할인가 앞에 작고 흐리게) */
 .product-card__price-old {
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
   font-weight: 400;
   color: var(--color-text-sub);
 }
 
 /* 할인률 (할인가 옆) */
 .product-card__rate {
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
   font-weight: 700;
   color: var(--color-primary);
 }
