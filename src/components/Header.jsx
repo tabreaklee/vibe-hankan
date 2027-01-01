@@ -6,6 +6,7 @@ import { currentCategory, DEAL_MENU, productsPath } from '../data/productTabs.js
 import { SEARCH_ID, scrollToCustomerCenter } from '../data/sections.js'
 import { useCartCount } from '../data/cart.js'
 import { useWishIds } from '../data/wishlist.js'
+import CountBadge from './CountBadge.jsx'
 import MobileMenu from './MobileMenu.jsx'
 import '../styles/Header.css'
 
@@ -116,7 +117,7 @@ function Header() {
                     aria-label={`${item.label} ${item.count}개`}
                   >
                     <img src={imagePath(item.icon)} alt="" width="24" height="24" />
-                    <span className="header__badge">{item.count}</span>
+                    <CountBadge count={item.count} bounce={item.label === '장바구니'} />
                   </Link>
                 ) : (
                   <button

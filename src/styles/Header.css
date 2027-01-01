@@ -182,6 +182,19 @@
   text-align: center;
 }
 
+/* 장바구니 숫자가 바뀔 때 한 번 커졌다 작아진다. '움직임 줄이기'를 켠 사람에게는 움직이지 않는다 */
+@media (prefers-reduced-motion: no-preference) {
+  .header__badge--bounce {
+    animation: header-badge-bounce var(--duration-bounce) ease-out;
+  }
+}
+
+@keyframes header-badge-bounce {
+  50% {
+    transform: scale(1.5);
+  }
+}
+
 /* 아주 좁은 휴대폰(320px 등): 로고와 아이콘이 한 줄에 들어가게 아이콘을 붙인다 */
 @media (max-width: 359px) {
   .header .header__icons {

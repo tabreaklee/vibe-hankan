@@ -1,12 +1,14 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import NotFound from './NotFound.jsx'
 import ProductGrid from '../components/ProductGrid.jsx'
 import ProductsStatus from '../components/ProductsStatus.jsx'
 import QuantityStepper from '../components/QuantityStepper.jsx'
-import { addToCart, useCart } from '../data/cart.js'
+import Toast from '../components/Toast.jsx'
+import { addToCart } from '../data/cart.js'
 import { discountPercent, won } from '../data/price.js'
 import { useProducts } from '../data/productStore.js'
+import { sellingPrice } from '../data/productSort.js'
 import { productsPath } from '../data/productTabs.js'
 import '../styles/ProductDetail.css'
 
@@ -14,9 +16,10 @@ import '../styles/ProductDetail.css'
 const imagePath = (file) => `${import.meta.env.BASE_URL}images/products/${file}`
 
 const MAX_RELATED = 4 // 같은 카테고리 상품은 최대 4개
+const LOW_STOCK = 5 // 재고가 이 개수 이하면 '남은 수량'으로 알린다
 
 // 상품 상세 화면 (#/products/상품 id)
-// 다른 상품으로 바뀌면 key 가 달라져 수량과 안내 문구가 처음으로 돌아간다.
+// 다른 상품으로 바뀌면 key 가 달라져 수량과 toast 가 처음으로 돌아간다.
 function ProductDetail() {
   const { id } = useParams()
   const { status, products } = useProducts()
@@ -36,9 +39,9 @@ function ProductDetail() {
 function Detail({ product, products }) {
   const navigate = useNavigate()
   const listSteps = useLocation().state?.listSteps // 상품 목록까지 '뒤로' 몇 번인지
-  const inCart = useCart()[product.id] ?? 0
   const [quantity, setQuantity] = useState(1)
-  const [message, setMessage] = useState('')
+  const [toast, setToast] = useState(null)
+  const closeToast = useCallback(() => setToast(null), [])
 
   const soldOut = product.stock === 0
   const discountRate = discountPercent(product)
@@ -54,15 +57,16 @@ function Detail({ product, products }) {
 
   const changeQuantity = (next) => {
     setQuantity(next)
-    setMessage('')
+    closeToast()
   }
 
   const handleAdd = () => {
-    setMessage(
-      addToCart(product, quantity)
-        ? `${quantity}개를 장바구니에 담았습니다.`
-        : `재고가 ${product.stock}개이고, 이미 ${inCart}개를 담았습니다.`,
-    )
+    setToast({
+      text: addToCart(product, quantity)
+        ? '장바구니에 담았어요'
+        : `재고가 ${product.stock}개라 ${product.stock}개까지만 담았어요`,
+      link: { to: '/cart', name: '장바구니 보기' },
+    })
   }
 
   return (
@@ -106,22 +110,31 @@ function Detail({ product, products }) {
           )}
         </p>
         <p className="product-detail__desc">{product.desc}</p>
-
-        {/* 수량: 1개부터 재고까지 */}
-        {!soldOut && (
-          <div className="product-detail__quantity">
-            <span>수량</span>
-            <QuantityStepper label="수량" value={quantity} max={product.stock} onChange={changeQuantity} />
-            <span className="product-detail__stock">재고 {product.stock}개</span>
-          </div>
-        )}
       </div>
 
-      {/* 휴대폰에서는 화면 아래에 붙어 있고, 넓은 화면에서는 상품 정보 아래에 놓인다 */}
+      {/* 수량·합계·담기: 휴대폰에서는 화면 아래에 붙어 있고, 넓은 화면에서는 상품 정보 아래에 놓인다 */}
       <div className="product-detail__buy">
-        <p className="product-detail__message" role="status">
-          {message}
-        </p>
+        <Toast toast={toast} onClose={closeToast} />
+        <span className="product-detail__quantity-label">수량</span>
+        {/* 1개부터 재고까지. 품절이면 − 와 + 가 모두 비활성이 된다 */}
+        <div className="product-detail__quantity">
+          <QuantityStepper label="수량" value={quantity} max={product.stock} onChange={changeQuantity} />
+        </div>
+        {soldOut ? (
+          <p className="product-detail__soldout-text">품절된 상품이에요</p>
+        ) : (
+          <>
+            <p className="product-detail__stock">
+              {product.stock <= LOW_STOCK ? '남은 수량' : '재고'} {product.stock}개
+            </p>
+            <p className="product-detail__total" aria-live="polite">
+              합계{' '}
+              <strong className="product-detail__total-price">
+                {won(sellingPrice(product) * quantity)}
+              </strong>
+            </p>
+          </>
+        )}
         <button type="button" className="product-detail__add" disabled={soldOut} onClick={handleAdd}>
           {soldOut ? '품절' : '장바구니 담기'}
         </button>

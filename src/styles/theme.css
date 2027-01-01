@@ -67,6 +67,7 @@
   --hero-height: 390px; /* hero 최소 높이: 휴대폰(390px)에서 1:1 */
 
   --duration: 0.25s; /* 메뉴가 열리고 닫히는 시간 */
+  --duration-bounce: 0.4s; /* GNB 장바구니 숫자가 커졌다 작아지는 시간 */
   --duration-marquee: 12s; /* 띠배너 글자가 오른쪽에서 왼쪽 끝까지 가는 시간 */
   --duration-hero-fade: 0.6s; /* hero 슬라이드가 서서히 바뀌는 시간 */
 
