@@ -3,8 +3,10 @@ import { flushSync } from 'react-dom'
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import PillLinks from '../components/PillLinks.jsx'
 import ProductGrid from '../components/ProductGrid.jsx'
+import ProductsStatus from '../components/ProductsStatus.jsx'
 import SearchBox from '../components/SearchBox.jsx'
 import SortSelect from '../components/SortSelect.jsx'
+import { useProducts } from '../data/productStore.js'
 import { findPrice, findTab, priceFilters, productTabs, productsUrl } from '../data/productTabs.js'
 import { sellingPrice, sortProducts } from '../data/productSort.js'
 import '../styles/Products.css'
@@ -19,6 +21,7 @@ const savedLists = new Map()
 function Products() {
   const [searchParams] = useSearchParams()
   const navigate = useNavigate()
+  const { status, products } = useProducts()
   const tab = findTab(searchParams.get('tab'))
   const price = findPrice(searchParams.get('price'))
   const { key } = useLocation()
@@ -30,7 +33,8 @@ function Products() {
   // tab 의 상품 중 상품명에 검색어가 들어 있고(앞뒤 빈칸과 영문 대소문자는 구분하지 않는다)
   // 고른 가격대인 것만 (할인가가 있으면 할인가 기준)
   const keyword = query.trim()
-  const found = tab.items.filter(
+  const tabItems = products.filter(tab.match)
+  const found = tabItems.filter(
     (item) =>
       item.name.toLowerCase().includes(keyword.toLowerCase()) &&
       (price.price === null || sellingPrice(item) === price.price),
@@ -74,9 +78,9 @@ function Products() {
   }
 
   // 보여 줄 상품이 없을 때의 안내
-  const isPriceEmpty = tab.items.length > 0 && price.price !== null
+  const isPriceEmpty = tabItems.length > 0 && price.price !== null
   let emptyText = '검색 결과가 없습니다.'
-  if (tab.items.length === 0) emptyText = '준비 중인 상품입니다'
+  if (tabItems.length === 0) emptyText = '준비 중인 상품입니다'
   else if (isPriceEmpty) emptyText = '조건에 맞는 상품이 없습니다'
 
   return (
@@ -88,32 +92,38 @@ function Products() {
         <SearchBox value={query} onChange={setQuery} />
         <PillLinks label="가격대" items={priceLinks} currentId={price.id} />
       </div>
-      {/* 왼쪽: 결과 개수 / 오른쪽: 정렬 */}
-      <div className="products__bar">
-        <p className="products__count" aria-live="polite">
-          {keyword ? `${tab.name} · ${keyword}` : tab.name} {found.length}개
-        </p>
-        <SortSelect value={sortId} onChange={setSortId} />
-      </div>
-      {found.length > 0 ? (
+      {status === 'ready' ? (
         <>
-          <ProductGrid products={sortProducts(found, sortId).slice(0, visibleCount)} listSteps={1} />
-          {/* 다 보이면 버튼은 사라진다 */}
-          {found.length > visibleCount && (
-            <button type="button" className="products__more" onClick={showMore}>
-              더보기({visibleCount}/{found.length})
-            </button>
+          {/* 왼쪽: 결과 개수 / 오른쪽: 정렬 */}
+          <div className="products__bar">
+            <p className="products__count" aria-live="polite">
+              {keyword ? `${tab.name} · ${keyword}` : tab.name} {found.length}개
+            </p>
+            <SortSelect value={sortId} onChange={setSortId} />
+          </div>
+          {found.length > 0 ? (
+            <>
+              <ProductGrid products={sortProducts(found, sortId).slice(0, visibleCount)} listSteps={1} />
+              {/* 다 보이면 버튼은 사라진다 */}
+              {found.length > visibleCount && (
+                <button type="button" className="products__more" onClick={showMore}>
+                  더보기({visibleCount}/{found.length})
+                </button>
+              )}
+            </>
+          ) : (
+            <div className="products__empty">
+              <p className="products__empty-text">{emptyText}</p>
+              {isPriceEmpty && (
+                <button type="button" className="products__clear" onClick={clearFilters}>
+                  조건 지우기
+                </button>
+              )}
+            </div>
           )}
         </>
       ) : (
-        <div className="products__empty">
-          <p className="products__empty-text">{emptyText}</p>
-          {isPriceEmpty && (
-            <button type="button" className="products__clear" onClick={clearFilters}>
-              조건 지우기
-            </button>
-          )}
-        </div>
+        <ProductsStatus status={status} />
       )}
     </main>
   )

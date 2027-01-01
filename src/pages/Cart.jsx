@@ -1,9 +1,10 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
+import ProductsStatus from '../components/ProductsStatus.jsx'
 import QuantityStepper from '../components/QuantityStepper.jsx'
 import { changeCartQuantity, removeFromCart, useCart } from '../data/cart.js'
 import { won } from '../data/price.js'
-import { products } from '../data/products.js'
+import { useProducts } from '../data/productStore.js'
 import { sellingPrice } from '../data/productSort.js'
 import '../styles/Cart.css'
 
@@ -13,8 +14,11 @@ const imagePath = (file) => `${import.meta.env.BASE_URL}images/products/${file}`
 // 장바구니 화면 (#/cart): 담은 순서대로 보여 주고, 수량을 바꾸면 합계가 바로 바뀐다.
 function Cart() {
   const cart = useCart()
+  const { status, products } = useProducts()
   const titleRef = useRef(null)
-  const items = Object.entries(cart).map(([id, quantity]) => {
+  // 담은 상품이 있는데 상품을 아직 못 불러왔으면 목록 대신 안내를 보여 준다.
+  const isWaiting = status !== 'ready' && Object.keys(cart).length > 0
+  const items = (isWaiting ? [] : Object.entries(cart)).map(([id, quantity]) => {
     const product = products.find((item) => item.id === id)
     return { product, quantity, amount: sellingPrice(product) * quantity }
   })
@@ -32,7 +36,9 @@ function Cart() {
         장바구니
       </h1>
 
-      {items.length === 0 ? (
+      {isWaiting ? (
+        <ProductsStatus status={status} />
+      ) : items.length === 0 ? (
         <div className="cart__empty">
           <p className="cart__empty-text">장바구니가 비어 있습니다.</p>
           <Link to="/products" className="cart__btn">

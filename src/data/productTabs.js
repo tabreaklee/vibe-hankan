@@ -1,17 +1,15 @@
-import { products, bestProducts, newProducts } from './products.js'
-
 // 상품 목록 화면의 카테고리 tab
-// id: 주소에 남는 이름 (예: #/products?tab=storage) / name: 화면에 보이는 이름 / items: 보여 줄 상품
-const byCategory = (category) => products.filter((product) => product.category === category)
+// id: 주소에 남는 이름 (예: #/products?tab=storage) / name: 화면에 보이는 이름 / match: 이 tab 에 보여 줄 상품인지
+const byCategory = (category) => (product) => product.category === category
 
 export const productTabs = [
-  { id: 'all', name: '전체', items: products },
-  { id: 'storage', name: '수납', items: byCategory('수납') },
-  { id: 'kitchen', name: '주방', items: byCategory('주방') },
-  { id: 'bath', name: '욕실', items: byCategory('욕실') },
-  { id: 'stationery', name: '문구', items: byCategory('문구') },
-  { id: 'best', name: '베스트', items: bestProducts },
-  { id: 'new', name: '신상품', items: newProducts },
+  { id: 'all', name: '전체', match: () => true },
+  { id: 'storage', name: '수납', match: byCategory('수납') },
+  { id: 'kitchen', name: '주방', match: byCategory('주방') },
+  { id: 'bath', name: '욕실', match: byCategory('욕실') },
+  { id: 'stationery', name: '문구', match: byCategory('문구') },
+  { id: 'best', name: '베스트', match: (product) => product.best },
+  { id: 'new', name: '신상품', match: (product) => product.isNew },
 ]
 
 // 주소의 tab 이름으로 tab 을 찾는다. 없거나 잘못된 이름이면 '전체'

@@ -2,10 +2,11 @@ import { useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import NotFound from './NotFound.jsx'
 import ProductGrid from '../components/ProductGrid.jsx'
+import ProductsStatus from '../components/ProductsStatus.jsx'
 import QuantityStepper from '../components/QuantityStepper.jsx'
 import { addToCart, useCart } from '../data/cart.js'
 import { discountPercent, won } from '../data/price.js'
-import { products } from '../data/products.js'
+import { useProducts } from '../data/productStore.js'
 import { productsPath } from '../data/productTabs.js'
 import '../styles/ProductDetail.css'
 
@@ -18,12 +19,21 @@ const MAX_RELATED = 4 // 같은 카테고리 상품은 최대 4개
 // 다른 상품으로 바뀌면 key 가 달라져 수량과 안내 문구가 처음으로 돌아간다.
 function ProductDetail() {
   const { id } = useParams()
+  const { status, products } = useProducts()
+  // 주소로 바로 열면 상품을 다 불러올 때까지 기다린다.
+  if (status !== 'ready') {
+    return (
+      <main className="section simple-page">
+        <ProductsStatus status={status} />
+      </main>
+    )
+  }
   const product = products.find((item) => item.id === id)
   if (!product) return <NotFound />
-  return <Detail key={product.id} product={product} />
+  return <Detail key={product.id} product={product} products={products} />
 }
 
-function Detail({ product }) {
+function Detail({ product, products }) {
   const navigate = useNavigate()
   const listSteps = useLocation().state?.listSteps // 상품 목록까지 '뒤로' 몇 번인지
   const inCart = useCart()[product.id] ?? 0

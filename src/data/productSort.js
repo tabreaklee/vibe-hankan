@@ -1,5 +1,5 @@
 // 상품 목록 화면의 정렬(sort)과 파는 가격
-// 가격은 할인가가 있으면 할인가 기준이다. 값이 같은 상품은 기본순(products.js 순서)을 지킨다.
+// 가격은 할인가가 있으면 할인가 기준이다. 값이 같은 상품은 기본순(products 표의 sort_order 순서)을 지킨다.
 export const sellingPrice = ({ price, salePrice }) => (salePrice && salePrice < price ? salePrice : price)
 const discountRate = (product) => (product.price - sellingPrice(product)) / product.price
 

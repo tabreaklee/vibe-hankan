@@ -1,17 +1,20 @@
 import { useSyncExternalStore } from 'react'
-import { products } from './products.js'
+import { getProductState, subscribeProducts } from './productStore.js'
 
 // 장바구니: { 상품 id: 수량 }. 상품 상세, 장바구니 화면, GNB 숫자가 이 목록 하나를 같이 쓴다.
 // 브라우저의 local storage 에 기억해서 새로고침해도, 화면을 옮겨도 남는다.
 const STORAGE_KEY = 'hankan-cart'
 
 // 저장된 값이 없거나 망가졌으면 빈 장바구니. 담은 순서는 지키고, 지금 없는 상품은 빼고, 수량은 재고까지만 둔다.
+// 상품을 아직 못 불러왔으면 재고를 모르므로 저장된 그대로 둔다. (GNB 숫자가 0 으로 보이지 않게)
 const readSaved = () => {
+  const { status, products } = getProductState()
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) ?? {}
     return Object.fromEntries(
       Object.entries(saved).flatMap(([id, quantity]) => {
-        const stock = products.find((product) => product.id === id)?.stock ?? 0
+        const stock =
+          status === 'ready' ? (products.find((product) => product.id === id)?.stock ?? 0) : Infinity
         return stock > 0 && Number.isInteger(quantity) && quantity > 0 ? [[id, Math.min(quantity, stock)]] : []
       }),
     )
@@ -27,6 +30,9 @@ const update = (nextCart) => {
   cart = nextCart
   listeners.forEach((listener) => listener())
 }
+
+// 상품을 다 불러오면 지금 상품과 재고에 맞춘다.
+subscribeProducts(() => update(readSaved()))
 
 // 다른 브라우저 탭에서 장바구니를 바꾸면 이 탭도 맞춘다. (key 가 null 이면 저장소 전체를 지운 것)
 const handleStorage = (event) => {
